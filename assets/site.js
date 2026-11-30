@@ -23,7 +23,7 @@ const VIDEOS = {
   "cu-short2": "https://youtube.com/shorts/N_CIgDG8yOE",                                          // I set a trap for my own AI agent
   "tfs-ep01":  "https://youtu.be/IKFiXlc0k-k",                                                                          // Transformers from scratch, Ep 1 (long video): paste the link when it's uploaded
   "tfs-d11":   "https://youtu.be/25GaBn2QYW4",                                                                        // Deep dive D1.1: 3-D matrix multiplication (scheduled; switches on by itself)
-  "tfs-d12":   "",                                                                                                   // Deep dive D1.2: padding vs packing (paste the YouTube link when it is uploaded)
+  "tfs-d12":   "https://youtu.be/begq3gDODTw",                                                                                                 // Deep dive D1.2: padding vs packing (scheduled; switches on by itself)
 };
 // ------------------------------------------------------------------------------------------
 
