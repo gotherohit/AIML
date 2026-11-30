@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Padding vs packing: how LLMs batch text</title>
+<meta name="description" content="Why batched GPT-2 turned “My dog” into “The U.S. Supreme Court”, the left-padding fix in code, why training packs instead of padding (real TinyStories numbers), and the document mask.">
+<link rel="canonical" href="https://gotherohit.github.io/AIML/series/transformers-from-scratch/d1-2-padding-vs-packing/">
+<meta property="og:type" content="article"><meta property="og:title" content="Padding vs packing: how LLMs batch text">
+<meta property="og:description" content="Why batched GPT-2 turned “My dog” into “The U.S. Supreme Court”, the left-padding fix in code, why training packs instead of padding (real TinyStories numbers), and the document mask."><meta property="og:url" content="https://gotherohit.github.io/AIML/series/transformers-from-scratch/d1-2-padding-vs-packing/">
+<meta property="og:image" content="https://gotherohit.github.io/AIML/images/covers/tfs-d12.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%2335d6c0'/%3E%3Cstop offset='1' stop-color='%23ff6a2b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/site.css"><style>:root{--accent:#5eead4;--accent2:#fbbf24}.prose h2 .n{display:block;font:700 12.5px var(--mono);color:var(--accent);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}.prose h2 .n.deeper{color:var(--accent2)}.ep{--bg:#0b1020;--card:#121a33;--ink:#e6ebff;--dim:#94a0c6;--teal:#5eead4;--amber:#fbbf24;--blue:#22d3ee;--org:#f59e0b}.ep canvas{max-width:none;margin:0;border:0;border-radius:0;background:none}.ep canvas#heat{max-width:340px;margin:8px auto;border-radius:8px}.ep table.mat,.ep table.idgrid{width:auto}.ep table.mat td,.ep table.idgrid td{padding:4px 7px}.ep .facts{margin:14px 0}.ep .sec>table{display:block;overflow-x:auto}.ep{--bg:#0b1020;--card:#121a33;--ink:#e6ebff;--dim:#94a0c6;--teal:#5eead4;--amber:#fbbf24;--blue:#22d3ee;--org:#f59e0b}
+.ep *{box-sizing:border-box}
+.ep .tag{font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:2px 7px;border-radius:99px;margin-right:8px;vertical-align:2px}
+.ep .tag.core{background:#134e4a;color:var(--teal)}
+.ep .tag.deeper{background:#4a3410;color:var(--amber)}
+.ep .mono,.ep .vec,.ep table.mat td,.ep table.add td{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.ep .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.ep .chip{display:inline-flex;flex-direction:column;align-items:center;background:#0b1020;border:1px solid var(--teal);border-radius:10px;padding:6px 12px}
+.ep .chip i{font-style:normal;font-size:18px}
+.ep .chip b{color:var(--amber);font-family:ui-monospace,monospace;font-size:14px}
+.ep .sp{color:var(--amber);font-weight:700}
+.ep table.rows td{overflow-x:auto}
+.ep .vec{font-size:12.5px;white-space:nowrap}
+.ep table.mat{width:auto;display:inline-table;margin:0}
+.ep table.mat td{border:1px solid #2a3870;text-align:center;min-width:30px;padding:4px 7px}
+.ep table.mat td.hl{background:#4a3410;color:var(--amber)}
+.ep table.mat td.one{background:#134e4a;color:var(--teal)}
+.ep .mm{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}
+.ep .mm span{font-size:22px;color:var(--dim)}
+.ep table.add td{text-align:right;font-size:13px}
+.ep table.add tr.tot td{color:var(--amber);font-weight:700}
+.ep .shape{background:#0b1020;border-left:3px solid var(--amber);padding:9px 12px;border-radius:6px;margin:10px 0;font-size:15px}
+.ep .note{color:var(--dim);font-size:14.5px}
+.ep .check{background:#0d3b2e;color:#86efac;padding:9px 12px;border-radius:8px}
+.ep .facts th{width:55%}
+.ep .map{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.ep .map span{background:#0b1020;border:1px solid #2a3870;border-radius:8px;padding:5px 9px;font-size:13.5px;color:var(--dim)}
+.ep .map span.on{border-color:var(--teal);color:var(--teal);font-weight:700}
+.ep .nbs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.ep .nbs{grid-template-columns:1fr}}
+.ep .nbox{background:#0b1020;border-radius:10px;padding:10px}
+.ep .nb{display:grid;grid-template-columns:80px 1fr 38px;align-items:center;gap:6px;font-size:13.5px;margin:3px 0}
+.ep .nb i{height:9px;background:linear-gradient(90deg,var(--teal),var(--blue));border-radius:5px}
+.ep .nb b{font-family:ui-monospace,monospace;color:var(--amber);font-size:12.5px}
+.ep canvas#heat{width:100%;max-width:340px;image-rendering:pixelated;border-radius:8px;display:block;margin:8px auto}
+.ep #scene{position:relative;height:380px;border-radius:12px;overflow:hidden;touch-action:none;background:#0b1020}
+.ep #scene canvas{width:100%;height:100%;display:block}
+.ep #scene-labels{position:absolute;inset:0;pointer-events:none}
+.ep .lab{position:absolute;left:0;top:0;font-size:12px;white-space:nowrap;color:var(--ink);background:#0b1020cc;padding:2px 6px;border-radius:5px}
+.ep .lab.t{color:var(--teal)}
+.ep .lab.p{color:var(--amber)}
+.ep .lab.row i{font-style:normal;color:var(--teal)}
+.ep .lab.x b,.ep .lab.t b,.ep .lab.p b{font-family:ui-monospace,monospace}
+.ep #scene-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 0}
+.ep #scene-steps button{background:#0b1020;color:var(--dim);border:1px solid #2a3870;border-radius:8px;padding:9px 4px;font-size:13.5px}
+.ep #scene-steps button.on{border-color:var(--amber);color:var(--amber)}
+.ep .gridwrap{overflow-x:auto}
+.ep table.idgrid{width:auto;font-size:12.5px}
+.ep table.idgrid td{border:1px solid #2a3870;text-align:center;padding:4px 6px;min-width:58px}
+.ep table.idgrid td b{display:block;color:var(--amber);font-family:ui-monospace,monospace;font-weight:500}
+.ep table.idgrid td i{font-style:normal}
+.ep table.idgrid td.pad{background:#1a2036;color:#6b7699}
+.ep table.idgrid td.pad b{color:#6b7699}
+.ep .eot{color:#c4b5fd;font-size:11px}
+.ep .chip .nl{color:#c4b5fd;font-size:13px}
+.ep table.mat.mask td{min-width:26px}
+.ep #bscene{position:relative;height:470px;border-radius:12px;overflow:hidden;touch-action:none;background:#0b1020}
+.ep #bscene canvas{width:100%;height:100%;display:block}
+.ep #bscene-labels{position:absolute;inset:0;pointer-events:none}
+.ep .lab.id{font-size:12px;background:#0b1020e6;border:1px solid #1e2a52;color:#fde68a;font-family:ui-monospace,monospace}
+.ep .lab.id i{font-style:normal;color:#e6ebff;font-family:system-ui,sans-serif;margin-right:4px}
+.ep .lab.padl,.ep .lab.padl i{color:#8a94b8}
+.ep .lab.sheet{font-size:13px;font-weight:700;color:var(--teal);background:#0b1020f0}
+.ep .lab.axis{font-size:13px;font-weight:700;color:#c4b5fd;background:#0b1020f0;border:1px solid #4c3f8f}
+.ep .lab.axis small{font-weight:400;color:#d8d2ff}
+.ep .lab.posl{font-size:12px;color:var(--amber);background:#0b1020e6;border:1px solid #4a3410}
+.ep .lab.posh{font-size:13px;font-weight:700;color:var(--amber);background:#0b1020f0}
+.ep .lab.shape{font-size:15px;color:var(--amber);background:#0b1020f0;border:1px solid #fbbf24}
+.ep #bscene-mode,.ep #bscene-steps{display:grid;gap:6px;margin:8px 0}
+.ep #bscene-mode{grid-template-columns:1fr 1fr}
+.ep #bscene-steps{grid-template-columns:repeat(3,1fr)}
+.ep #bscene-mode button,.ep #bscene-steps button{background:#0b1020;color:var(--dim);border:1px solid #2a3870;border-radius:8px;padding:8px 3px;font-size:12.5px}
+.ep #bscene-mode button.on{border-color:var(--teal);color:var(--teal)}
+.ep #bscene-steps button.on{border-color:var(--amber);color:var(--amber)}
+.ep .mm3row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
+.ep .mm3row>span{font-size:20px;color:var(--dim)}
+.ep .m3{display:flex;flex-direction:column;gap:4px;font-size:13px}
+.ep .m3>b{color:var(--teal);font-family:ui-monospace,monospace;font-weight:500}
+.ep .sh3{display:flex;flex-direction:column;gap:2px}
+.ep .sh3 small{color:var(--dim);font-size:11px}
+.ep .m3 table.mat td{min-width:24px;padding:3px 5px}
+.ep #mscene{position:relative;height:470px;border-radius:12px;overflow:hidden;touch-action:none;background:#0b1020}
+.ep #mscene canvas{width:100%;height:100%;display:block}
+.ep #mscene-labels{position:absolute;inset:0;pointer-events:none}
+.ep .num{position:absolute;left:0;top:0;font:600 13px ui-monospace,Consolas,monospace;color:#fff;text-shadow:0 0 3px #000}
+.ep .num.hi{color:#0b1020;text-shadow:none;background:#fde68a;border-radius:4px;padding:0 3px}
+.ep .lab.mx,.ep .lab.mw,.ep .lab.my{font-size:12.5px;color:var(--teal);background:#0b1020f0;text-align:center}
+.ep .lab.mw{color:var(--amber)}
+.ep .lab.ms{font-size:12px;color:var(--dim);background:transparent}
+.ep .lab.mshape{font-size:14px;color:var(--amber);background:#0b1020f0;border:1px solid #fbbf24}
+.ep #mscene-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.ep #mscene-steps button{background:#0b1020;color:var(--dim);border:1px solid #2a3870;border-radius:8px;padding:8px 3px;font-size:12.5px}
+.ep #mscene-steps button.on{border-color:var(--amber);color:var(--amber)}
+.ep .qbox{background:#0b1020;border:1px solid #4c3f8f;border-radius:10px;padding:10px 12px;margin:12px 0}
+.ep .qbox>b{color:#c4b5fd}
+.ep table.mat.lk th{color:var(--dim);font-size:11px;padding:2px 6px 2px 0;border:none}
+.ep .facts.shp th{width:20%;white-space:nowrap}
+.ep table.trace td{font-family:ui-monospace,monospace;font-size:12.5px;white-space:nowrap}
+.ep table.trace th{font-size:12px}
+.ep table.rv tr.on td{color:var(--amber);font-weight:700}
+.ep table.rv tr.tot td{border-top:2px solid var(--amber)}
+.ep .arch{background:#0b1020;border-radius:12px;padding:8px 4px 4px}
+.ep .archsvg{width:100%;max-width:460px;display:block;margin:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.ep .ad-p rect,.ep .ad-p circle{fill:#121a33;stroke:#2a3870;stroke-width:1.2}
+.ep .ad-p{cursor:pointer}
+.ep .ad-p:focus{outline:none}
+.ep .ad-p.ad-on rect,.ep .ad-p.ad-on circle{fill:#3a2a08;stroke:#fbbf24;stroke-width:2}
+.ep .ad-p.ad-sel rect,.ep .ad-p.ad-sel circle{stroke:#5eead4;stroke-width:2.4}
+.ep .ad-l{fill:#e6ebff;font-size:13px;font-weight:600;text-anchor:middle}
+.ep .ad-on .ad-l{fill:#fde68a}
+.ep .ad-s{fill:#94a0c6;font-size:10.5px;text-anchor:middle;font-family:ui-monospace,Consolas,monospace}
+.ep .ad-sn{font-size:9.5px}
+.ep .ad-plus{fill:#e6ebff;font-size:17px;text-anchor:middle;font-weight:700}
+.ep .ad-tag{fill:#94a0c6;font-size:10px}
+.ep .ad-on .ad-tag{fill:#fbbf24;font-weight:700}
+.ep .ad-a{stroke:#4b5a8f;stroke-width:1.4}
+.ep .ad-ah{fill:#4b5a8f}
+.ep .ad-res{stroke-dasharray:4 3}
+.ep .ad-rt{font-style:italic}
+.ep .ad-tr{fill:#e6ebff;font-size:11.5px}
+.ep .ad-on .ad-tr{fill:#fde68a;font-weight:700}
+.ep .ad-sh{fill:#5eead4;font-size:10px;font-family:ui-monospace,Consolas,monospace}
+.ep .ad-loop{fill:none;stroke:#5eead4;stroke-opacity:.45;stroke-dasharray:6 4}
+.ep .ad-loop.ad-on{stroke:#fbbf24;stroke-opacity:.9}
+.ep .ad-lt{fill:#5eead4;font-size:11px;font-weight:600}
+.ep .ad-mode{display:flex;gap:6px;align-items:center;justify-content:center;font-size:13px;color:#94a0c6;margin:2px 0 6px;flex-wrap:wrap}
+.ep .ad-mode button{background:#121a33;color:#94a0c6;border:1px solid #2a3870;border-radius:99px;padding:4px 10px;font-size:12.5px}
+.ep .ad-mode button.on{border-color:#5eead4;color:#5eead4}
+.ep .ad-cap{min-height:3.2em;color:#e6ebff;font-size:14.5px;padding:8px 10px;margin:6px 0 0;background:#121a33;border-radius:8px}.prose table{width:100%;font-size:15px}.prose td,.prose th{padding:6px 8px;text-align:left;vertical-align:top}.prose table.ids b{font-family:var(--mono);color:var(--accent)}.prose table.runs b{font-family:var(--mono);font-weight:600}.prose table.runs b.ok{color:#a3e635}.prose table.runs b.bad{color:#f87171}.prose table.xy td,.prose table.pk td{font-family:var(--mono);text-align:center}.prose table.pk td.e{color:var(--accent2);font-weight:700}.prose figure{margin:22px 0}.prose figure img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}.prose figcaption{color:var(--fg2);font-size:14.5px;margin-top:6px}.prose p.note{color:var(--fg2);font-size:15.5px}@media(max-width:700px){.prose table{display:block;overflow-x:auto;max-width:100%}.prose td,.prose th{white-space:nowrap}}</style>
+</head><body>
+<header class="topbar"><div class="in">
+<a class="brand" href="../../../"><span class="mark">RK</span><span class="name">Rohit Kumar Singh</span></a>
+<div class="search" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.8 4.8-1.4 1.4-4.8-4.8A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg>
+<input id="q" type="search" placeholder="Search explainers" aria-label="Search the explainers" autocomplete="off" data-root="../../../"><kbd>/</kbd>
+<div class="results" id="qres" role="listbox" hidden></div></div>
+<nav><a class="txt" href="../../../#series">Series</a><a class="txt" href="../../../#explainers">Explainers</a><a class="txt" href="../../../#projects">Projects</a><a class="txt" href="../../../#about">About</a>
+<a class="icon" data-channel target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+<a class="icon" href="https://www.linkedin.com/in/rohit-kumar-singh-621818a9/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.1 2.1 2.1 0 0 1 0 4.1zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a>
+<a class="icon" href="https://github.com/gotherohit/AIML" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a></nav>
+</div></header>
+<div class="article-head">
+<div class="crumbs"><a href="../../../#series">Series</a> / <a href="../">Transformers from scratch</a> /</div>
+<h1>Padding vs packing: how LLMs batch text</h1>
+<p class="dek">Run GPT-2 on “My dog” alone and it writes “who is a very good dog”. Run the same prompt in a batch and it writes “The U.S. Supreme Court”. Here's why, the one-line fix, and why training doesn't pad at all.</p>
+<div class="tags" style="margin-bottom:16px"><span class="tag">Padding</span><span class="tag">Packing</span><span class="tag">GPT-2</span><span class="tag">Deep dive D1.2</span></div>
+<div class="byline"><span class="kind series">Series</span><span>By <b>Rohit Kumar Singh</b></span><span>November 2026</span><span>9 min read</span></div>
+</div>
+<div class="videos"><div class="yt" data-video="tfs-d12" data-soon data-label="Deep dive D1.2 · 10 min" data-title="Padding vs Packing" data-cover="../../../images/covers/tfs-d12-player.jpg"></div></div>
+<div class="layout">
+<details class="toc"><summary>Contents</summary><ol><li><a href="#puzzle">Same model, same words, different answer</a></li><li><a href="#rectangle">A batch must be a rectangle</a></li><li><a href="#why">Why GPT-2 got it wrong</a></li><li><a href="#fix">The fix, one change at a time</a></li><li><a href="#code">The fix, in code</a></li><li><a href="#pad-or-pack">Why prompts pad and training packs</a></li><li><a href="#cost">What padding costs in training</a></li><li><a href="#pack">Packing: no pads at all</a></li><li><a href="#mixing">Isn&#x27;t mixing documents a problem?</a></li><li><a href="#cheat">Cheat sheet</a></li></ol></details>
+<article class="prose">
+<div class="box key"><b>The rule</b>Running prompts together: pad on the <b>left</b> and always pass the attention mask.
+Training: don't pad at all. <b>Pack</b>: join every document with an end-of-text token and cut the stream into equal rows.
+<a href="https://colab.research.google.com/github/gotherohit/llm-scratch/blob/main/ch01-text-to-vectors/llm_scratch_ch01.ipynb">Try it in Colab</a> (sections 1.9 and 1.10).</div>
+
+<h2 id="puzzle">Same model, same words, different answer</h2>
+<p>Here's GPT-2 small, downloaded from Hugging Face, finishing the words “My dog”. On its own it writes “My dog, who is a very good dog,”
+Now run the exact same prompt together with two others, “The cat sat on” and “Once upon a time”, as one batch. After “My dog”, GPT-2
+writes <b>“The U.S. Supreme Court on”</b>.</p>
+<figure><img src="../../../images/tfs-d12/batch-result.jpg" alt="The batched run turning My dog into The U.S. Supreme Court, with Hugging Face&#x27;s right-padding warning" loading="lazy" width="1280" height="720"><figcaption>The real run, and the warning Hugging Face prints with it.</figcaption></figure>
+<p>Same model, same prompt. Only how the text was lined up in the batch changed. Here's every way of running it (greedy decoding, 8 new tokens):</p>
+<table class="runs"><thead><tr><th>how it ran</th><th>GPT-2 wrote</th><th></th></tr></thead><tbody><tr><td>“My dog” on its own</td><td><code>My dog</code><b class="ok">, who is a very good dog,</b></td><td>✓ same as alone</td></tr><tr><td>batch, right padding, no mask</td><td><code>My dog</code><b class="bad">The U.S. Supreme Court on</b></td><td>✗</td></tr><tr><td>batch, right padding + mask</td><td><code>My dog</code><b class="bad">, my dog, my dog, my</b></td><td>✗</td></tr><tr><td>batch, left padding, no mask</td><td><code>My dog</code><b class="bad"> is a bit of a mystery. He</b></td><td>✗</td></tr><tr><td>batch, left padding + mask</td><td><code>My dog</code><b class="ok">, who is a very good dog,</b></td><td>✓ same as alone</td></tr></tbody></table>
+<p>The other two prompts come out the same every time: they're already the longest rows, so they never get padded.</p>
+
+<h2 id="rectangle">A batch must be a rectangle</h2>
+<p>A model reads a batch as one tensor, and a tensor is a rectangle: B rows, every row exactly T tokens long. Text doesn't come that way.
+“The cat sat on” is 4 tokens, “My dog” is 2, “Once upon a time” is 4. There are two ways to build the rectangle:
+<b>padding</b> fills the gaps with a filler token, and <b>packing</b> joins everything and cuts it into rows. Padding is how prompts are run
+together; packing is how training data is prepared.</p>
+<figure><img src="../../../images/tfs-d12/two-ways.jpg" alt="The same three prompts as a padded table and as a packed table" loading="lazy" width="1280" height="720"><figcaption>The same three texts, built into a 3 × 4 rectangle both ways.</figcaption></figure>
+<p>Padding first. The short row gets filler tokens at the end until it's as long as the longest one. GPT-2's tokenizer has no pad token,
+so the usual choice is its end-of-text token, ID 50256. Next to the IDs we keep an <b>attention mask</b> of the same shape:
+1 for a real token, 0 for a pad (here 1 1 1 1 / 1 1 0 0 / 1 1 1 1).</p>
+<table class="ids"><thead><tr><th>row</th><th>t = 0</th><th>t = 1</th><th>t = 2</th><th>t = 3</th></tr></thead><tbody><tr><td>0</td><td>The · <b>464</b></td><td>cat · <b>3797</b></td><td>sat · <b>3332</b></td><td>on · <b>319</b></td></tr><tr><td>1</td><td>My · <b>3666</b></td><td>dog · <b>3290</b></td><td>pad · <b>50256</b></td><td>pad · <b>50256</b></td></tr><tr><td>2</td><td>Once · <b>7454</b></td><td>upon · <b>2402</b></td><td>a · <b>257</b></td><td>time · <b>640</b></td></tr></tbody></table>
+<figure><img src="../../../images/tfs-d12/ids-mask.jpg" alt="The [3, 4] table of IDs next to its attention mask" loading="lazy" width="1280" height="720"><figcaption><code>ids</code> and <code>attention_mask</code>, both <code>[3, 4]</code>.</figcaption></figure>
+
+<h2 id="why">Why GPT-2 got it wrong</h2>
+<p>Two facts about how GPT-2 reads. First, every token can only look at itself and the tokens before it. Second, to write the next word,
+the model reads the <b>last position</b> of the row. In row 1 the last position isn't “dog”. It's a pad, and that pad is the end-of-text token.
+As far as GPT-2 can tell, the text said “My dog”, ended, and ended again. What comes after the end of a text? A brand-new one. News,
+by the look of it.</p>
+<figure><img src="../../../images/tfs-d12/asking-pad.jpg" alt="The next word is read from the last tile of row 1, which is a pad" loading="lazy" width="1280" height="720"><figcaption>The next word is read from here: a pad.</figcaption></figure>
+
+<h2 id="fix">The fix, one change at a time</h2>
+<p><b>Change 1: turn on the attention mask.</b> The mask decides who can be <i>looked at</i>. With it, no token can look at a pad, so the last
+position pays attention only to “My” and “dog”. But the mask doesn't change who is <i>asking</i>: the next word is still read from the
+last position, and that's still a pad. The question becomes “what comes after end-of-text, given My dog?”, and GPT-2 writes
+“My dog, my dog, my dog, my”. Better, still wrong.</p>
+<p><b>Change 2: pad on the left.</b> The fillers go in front, so every row ends on a real word and the next word is read from the right
+place. Tested without the mask, “My” and “dog” look back at the pads in front of them, and you get “My dog is a bit of a mystery. He”.
+So you need both: left padding and the mask.</p>
+<figure><img src="../../../images/tfs-d12/left-pad.jpg" alt="Left padding without the mask: My looks back at the pads" loading="lazy" width="1280" height="720"><figcaption>Left padding, mask off: the real words look back at the pads.</figcaption></figure>
+<p><b>Change 3: positions.</b> GPT-2 also adds a learned row of numbers for every position. Counted 0, 1, 2, 3 across the row, “My” sits at
+position 2 instead of 0, and with the mask on GPT-2 even picks a different next word (“dog” instead of
+“,”). Count positions from the first real word and it's right again: identical to running “My dog” alone.
+<code>generate()</code> does this for you from the mask:</p>
+<pre><code>pos = attention_mask.cumsum(-1) - 1          # count real tokens so far, minus 1
+pos = pos.masked_fill(attention_mask == 0, 0)  # pads get 0 (they're hidden anyway)</code></pre>
+<p>For “pad pad My dog” that gives positions <code>0 0 0 1</code>. If you call the model directly instead of through <code>generate()</code>, pass
+these positions yourself.</p>
+<figure><img src="../../../images/tfs-d12/scoreboard.jpg" alt="The scoreboard of all five runs, the last one matching the alone output" loading="lazy" width="1280" height="720"><figcaption>One change at a time, with the real output of each run.</figcaption></figure>
+
+<h2 id="code">The fix, in code</h2>
+<pre><code>from transformers import GPT2LMHeadModel, GPT2TokenizerFast
+tok = GPT2TokenizerFast.from_pretrained("openai-community/gpt2")
+model = GPT2LMHeadModel.from_pretrained("openai-community/gpt2")
+tok.pad_token = tok.eos_token
+tok.padding_side = "left"                     # the new line
+prompts = ["The cat sat on", "My dog", "Once upon a time"]
+x = tok(prompts, padding=True, return_tensors="pt")
+out = model.generate(**x, max_new_tokens=8, do_sample=False,
+                     pad_token_id=tok.eos_token_id)
+tok.batch_decode(out[:, 4:])</code></pre>
+<ul>
+<li><code>from_pretrained</code> downloads the tokenizer (text → token IDs) and the model (124,439,808 numbers).</li>
+<li>The tokenizer starts with <code>pad_token = None</code> and <code>padding_side = "right"</code>. The two lines after it fix both.</li>
+<li><code>tok(prompts, padding=True, return_tensors="pt")</code> returns two <code>[3, 4]</code> tensors: <code>input_ids</code> and <code>attention_mask</code>.</li>
+<li><code>**x</code> unpacks both into the call, so the mask goes in too (and generate builds the positions from it). <code>max_new_tokens=8</code>: how many tokens to
+add. <code>do_sample=False</code>: always the top-scoring token. <code>pad_token_id</code>: what to fill in if one text finishes before the others.</li>
+</ul>
+<figure><img src="../../../images/tfs-d12/code-tables.jpg" alt="The input_ids and attention_mask tensors under the code" loading="lazy" width="1280" height="720"><figcaption>What <code>tok(...)</code> really returns.</figcaption></figure>
+<p>Out come all three continuations, and “My dog” becomes “My dog, who is a very good dog,”, exactly what it wrote alone.</p>
+<figure><img src="../../../images/tfs-d12/code-result.jpg" alt="The three decoded continuations, My dog matching the alone output" loading="lazy" width="1280" height="720"><figcaption>Left padding + mask: the same answer as alone.</figcaption></figure>
+
+<h2 id="pad-or-pack">Why prompts pad and training packs</h2>
+<table class="cmp"><thead><tr><th></th><th>prompts (inference)</th><th>pretraining</th></tr></thead><tbody>
+<tr><td>what a row is</td><td>one request, someone waiting for its answer</td><td>any T tokens from the stream</td></tr>
+<tr><td>which outputs are used</td><td>only the last position's, to pick the next word</td><td>every position's, each one a training example</td></tr>
+<tr><td>can a row be cut or joined?</td><td>no: a cut prompt loses its words, and a joined row answers from the other prompt's last word</td><td>yes: a row that starts mid-story is still T real examples</td></tr>
+<tr><td>so</td><td><b>pad</b>, on the left</td><td><b>pack</b>: no pads, no padding mask</td></tr></tbody></table>
+<p>Left or right, the pad cells are still computed and thrown away. For a handful of prompts that's a little extra work. In training, over
+billions of tokens, it's a big slice of the GPU.</p>
+
+<h2 id="cost">What padding costs in training</h2>
+<p>The first 4,096 stories of the TinyStories training file are 56 to 1,106 GPT-2 tokens long (median 188).
+Batch them in order, pad each batch to its longest story, and this share of every batch is padding:</p>
+<table class="pbs"><thead><tr><th>batch size</th><th>padding</th></tr></thead><tbody><tr><td>2</td><td>11.2%</td></tr><tr><td>4</td><td>19.3%</td></tr><tr><td>8</td><td>25.8%</td></tr><tr><td>16</td><td>31.4%</td></tr><tr><td>32</td><td>36.9%</td></tr><tr><td>64</td><td>42.4%</td></tr><tr><td>fixed length 512</td><td>59.9%</td></tr></tbody></table>
+<p>The bigger the batch, the more likely it holds one long story, and that one story sets T for every row. A fixed length also cuts the
+other way: 78 of the 4,096 stories are longer than 512 tokens and lose their endings.</p>
+<figure><img src="../../../images/tfs-d12/waste.jpg" alt="64 real stories as columns, the grey padding up to 512 tokens" loading="lazy" width="1280" height="720"><figcaption>64 of the stories, height = real token count; grey = padding.</figcaption></figure>
+<p>Training on padded rows needs two masks: the attention mask, so real tokens don't look at pads, and a loss mask, so pad positions don't
+count. In Hugging Face the loss mask is a label of −100:</p>
+<pre><code>labels = x["input_ids"].clone()
+labels[x["attention_mask"] == 0] = -100       # don't learn to predict pads
+loss = model(**x, labels=labels).loss</code></pre>
+<p class="note">Watch out: because GPT-2's pad <i>is</i> end-of-text, masking “every end-of-text” also hides the one real ending, and the model never
+learns where a text stops. Mask by the attention mask (by position), or append one real end-of-text with mask 1 and pad after it.</p>
+
+<h2 id="pack">Packing: no pads at all</h2>
+<p>Pretraining does something simpler. Join every document into one long stream with an end-of-text token after each, then cut the stream
+into rows of equal length. Three short sentences, “The cat sat on the mat.”, “Paris is the capital of France.” and
+“Water boils at 100 degrees.”, become 23 tokens; rows of 6 give a <code>[3, 6]</code> table and 5 leftover tokens.
+Not a single pad.</p>
+<figure><img src="../../../images/tfs-d12/packed-toy.jpg" alt="The packed [3, 6] table with row 1 crossing a document boundary" loading="lazy" width="1280" height="720"><figcaption>Row 1 starts mid-sentence and crosses into the next document. That's fine.</figcaption></figure>
+<p>Rows don't care where documents begin or end. A training row isn't waiting for one answer: the model learns to predict the next token at
+every position, so every position is a real example. The targets are just the same stream one step later:</p>
+<table class="xy"><tbody><tr><th>x</th><td>.</td><td>⟨eot⟩</td><td>Paris</td><td>is</td><td>the</td><td>capital</td></tr><tr><th>y</th><td>⟨eot⟩</td><td>Paris</td><td>is</td><td>the</td><td>capital</td><td>of</td></tr></tbody></table>
+<p>The same 4,096 TinyStories, packed into rows of 256: 853,679 tokens → <b>3,334 rows</b>, padding
+<b>0.0%</b>, 175 tokens left over (0.02%). With no pads there's no padding mask either: every token just looks back.</p>
+<figure><img src="../../../images/tfs-d12/packed-real.jpg" alt="The same stories packed into equal columns with the real counts" loading="lazy" width="1280" height="720"><figcaption>The same stories, packed: no grey.</figcaption></figure>
+<p>In code it's a few lines:</p>
+<pre><code>stream = []
+for d in docs:
+    stream += tok(d).input_ids + [tok.eos_token_id]   # one end-of-text after every document
+T = 6
+n = len(stream) // T                                  # 23 // 6 = 3 full rows
+rows = torch.tensor(stream[: n * T]).view(n, T)       # [3, 6]</code></pre>
+<table class="pk"><tbody><tr><td class="">464</td><td class="">3797</td><td class="">3332</td><td class="">319</td><td class="">262</td><td class="">2603</td></tr><tr><td class="">13</td><td class="e">50256</td><td class="">40313</td><td class="">318</td><td class="">262</td><td class="">3139</td></tr><tr><td class="">286</td><td class="">4881</td><td class="">13</td><td class="e">50256</td><td class="">19184</td><td class="">40169</td></tr></tbody></table>
+<figure><img src="../../../images/tfs-d12/pack-code.jpg" alt="The packing code with the real [3, 6] tensor" loading="lazy" width="1280" height="720"><figcaption>The real <code>rows</code> tensor; gold = end-of-text (50256).</figcaption></figure>
+<p class="note">nanoGPT's <code>get_batch</code> does the same idea with a random start for each row: <code>x = data[i:i+block_size]</code>,
+<code>y = data[i+1:i+1+block_size]</code>.</p>
+
+<h2 id="mixing">Isn't mixing documents a problem?</h2>
+<p>With plain packing a token can look back across end-of-text into the previous document. In the packed TinyStories, 92.2% of rows hold a
+story boundary. In practice the end-of-text token does most of the work: the model learns that what follows it is a fresh start.
+GPT-2's top guesses for the next token:</p>
+<table class="cmp"><tbody><tr><td>after “The cat sat on the mat.”</td><td><code>·</code> 18.9%, <code>&quot;</code> 8.5%, <code>He</code> 8.4%, <code>The</code> 8.4%</td></tr>
+<tr><td>after “The cat sat on the mat.⟨eot⟩”</td><td><code>The</code> 7.2%, <code>A</code> 3.2%, <code>This</code> 1.8%, <code>I</code> 1.7%</td></tr></tbody></table>
+<p>GPT-2-style training (nanoGPT's <code>prepare.py</code> appends the end-of-text token after every document) packs exactly this way. Some newer models
+add a <b>document mask</b>: a token may look only inside its own document, <code>allowed[i, j] = (j ≤ i) and doc[j] = doc[i]</code>. The boundaries
+are already in the row, at the end-of-text tokens; a running count gives each token its document number:</p>
+<pre><code>is_eot = (ids == 50256).long()
+doc = is_eot.cumsum(-1) - is_eot      # end-of-texts before me; an end-of-text belongs to the document it ends
+allowed = causal &amp; (doc[:, :, None] == doc[:, None, :])</code></pre>
+<p>For the toy row “. ⟨eot⟩ Paris is the capital” that gives doc = [0, 0, 1, 1, 1, 1], and the who-may-look-at-whom square splits into one block per document.</p>
+<figure><img src="../../../images/tfs-d12/doc-mask.jpg" alt="The packed row with a wall at end-of-text and the attention square split into two blocks" loading="lazy" width="1280" height="720"><figcaption>The document mask: one causal block per document.</figcaption></figure>
+<p>Llama 3's paper (Dubey et al., 2024): <i>“we use an attention mask that prevents self-attention between different documents within the
+same sequence.”</i> It reports limited impact in standard pretraining, but importance in continued pretraining on very long sequences.</p>
+
+<h2 id="cheat">Cheat sheet</h2>
+<table class="cmp"><thead><tr><th>situation</th><th>pad?</th><th>attention</th><th>positions</th><th>loss</th></tr></thead><tbody>
+<tr><td>one prompt alone</td><td>no</td><td>causal</td><td>0 … T−1</td><td>–</td></tr>
+<tr><td>prompts together (generate)</td><td>left</td><td>causal + padding mask</td><td>cumsum(mask) − 1</td><td>–</td></tr>
+<tr><td>fine-tuning on padded rows</td><td>right is fine</td><td>causal + padding mask</td><td>0 … T−1</td><td>−100 on pads; keep one real end-of-text</td></tr>
+<tr><td>pretraining (GPT-2, nanoGPT)</td><td>no: pack</td><td>causal</td><td>0 … T−1 per row</td><td>every position</td></tr>
+<tr><td>pretraining (Llama 3)</td><td>no: pack</td><td>causal + document mask</td><td>not stated in the paper</td><td>every position</td></tr></tbody></table>
+<figure><img src="../../../images/tfs-d12/rule.jpg" alt="The whole rule: prompts pad on the left with the mask, training packs with end-of-text" loading="lazy" width="1280" height="720"><figcaption>The whole rule.</figcaption></figure>
+<p>For the same ideas inside the full walk-through, see <a href="../01-text-to-vectors/#batch">the Episode 1 article</a>.</p>
+<h2 id="sources">Sources</h2><ul class="sources">
+<li>Hugging Face Transformers: <a href="https://github.com/huggingface/transformers">generation utilities</a> (position ids from the attention mask, the right-padding warning) and the GPT-2 tokenizer</li>
+<li>Karpathy, <a href="https://github.com/karpathy/nanoGPT">nanoGPT</a>: <code>data/openwebtext/prepare.py</code> (end-of-text after every document), <code>train.py</code> (<code>get_batch</code>)</li>
+<li>Dubey et al. 2024, <a href="https://arxiv.org/abs/2407.21783">The Llama 3 Herd of Models</a> (document mask)</li>
+<li>Eldan &amp; Li 2023, <a href="https://arxiv.org/abs/2305.07759">TinyStories</a> (training file 0, first 4,096 stories)</li>
+<li>Experiments: GPT-2 small (<a href="https://huggingface.co/openai-community/gpt2">openai-community/gpt2</a>) with Hugging Face Transformers on CPU, greedy decoding; every number on this page comes from those runs</li>
+</ul>
+<div class="endcard"><h3><span data-live="tfs-d12" data-live-text="Watch deep dive D1.2">Video coming soon</span></h3><p><span data-live="tfs-d12" data-live-text="Every step here, animated in 3-D with the real numbers.">The video comes out soon. Subscribe to get it when it's out.</span></p>
+<div class="actions"><a class="btn ytbtn" data-watch="tfs-d12" data-soon target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>Watch on YouTube</a>
+<a class="btn" data-channel target="_blank" rel="noopener">Subscribe</a>
+<a class="btn" href="https://www.linkedin.com/in/rohit-kumar-singh-621818a9/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.1 2.1 2.1 0 0 1 0 4.1zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>Follow on LinkedIn</a></div></div>
+<a class="next" href="../01-text-to-vectors/"><span>Goes with</span><b>Episode 1: from text to vectors →</b></a>
+</article>
+</div>
+
+<footer class="site"><div class="in"><span>© 2026 Rohit Kumar Singh</span>
+<span><a href="https://www.linkedin.com/in/rohit-kumar-singh-621818a9/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/gotherohit/AIML" target="_blank" rel="noopener">GitHub</a> · <a href="mailto:rohitkrsingh2000@gmail.com">Email</a></span>
+<p class="ai-note"><b>About AI assistance:</b> the articles and code on this site are developed with the help of AI tools. Explanations are refined through in-depth conversations with AI, and code is written with AI assistance. Experiments are run for real, results come from that code, and claims are checked against the cited sources.</p></div></footer>
+<script src="../../../assets/site.js"></script>
+</body></html>

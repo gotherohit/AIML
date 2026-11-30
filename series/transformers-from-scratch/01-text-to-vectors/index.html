@@ -440,7 +440,7 @@ pinch or scroll to zoom, and tap through the steps.</p>
 </div>
 <p id=scene-cap class=note>Teal: the token table, 50,257 rows; white lines mark our 4 rows (319 to 3,797). Orange: the position table, 1,024 rows; white lines mark positions 0 to 3. Both are 768 columns wide.</p>
 </div>
-<h2 id="batch"><span class="n core">Core</span>Many texts at once: the batch</h2>
+<h2 id="batch"><span class="n core">Core</span>Many texts at once: the batch</h2><div class="box key"><b>Deep dive D1.2</b>Padding vs packing has its own page and video: why batched GPT-2 wrote “The U.S. Supreme Court”, the fix in code, and why training packs. <a href="../d1-2-padding-vs-packing/">Read the D1.2 page</a> <span data-live="tfs-d12" data-live-text="">(video soon)</span> <a class="btn ytbtn" data-watch="tfs-d12" data-soon target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>Watch D1.2</a></div>
 <div class="sec">
 <p>Models almost never run one text at a time. Training feeds hundreds of rows per step, and running many prompts together is far faster than one by one.
 Putting several rows of tokens into one table is called a <b>batch</b>. Nothing new in the shape: the batch dimension we've carried
