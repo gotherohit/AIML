@@ -916,7 +916,7 @@ they are <code>&#x27; Akin&#x27;</code>, <code>&#x27;annel&#x27;</code>, <code>&
 <p>Each row only knows about its own word and position. " on" has no idea a cat is involved. In <b>Episode 2</b> the rows start
 talking to each other: attention, built by hand, including the causal mask.</p>
 </div>
-<h2 id="try"><span class="n core">Core</span>Try it yourself (Colab)</h2>
+<h2 id="try"><span class="n core">Core</span>Try it yourself (Colab)</h2><div class="box key"><b>Deep dive D1.3</b>Building the training file has its own page and video: TinyStories → token IDs → a 238 MB <code>train.bin</code> → <code>np.memmap</code> → random batches, with the notebook’s code line by line. <a href="../d1-3-tinystories-to-train-bin/">Read the D1.3 page</a> <span data-live="tfs-d13" data-live-text="">(video soon)</span> <a class="btn ytbtn" data-watch="tfs-d13" data-soon target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>Watch D1.3</a></div>
 <div class="sec">
 <p>The series has one notebook that grows by a chapter with every episode, all the way to training our own GPT-2-style models.
 Each chapter has its own copy that goes up to that chapter. This episode is <b>Chapter 1</b>:
