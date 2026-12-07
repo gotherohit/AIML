@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Is encryption broken? HTTPS, RSA, curves, Shor and post-quantum crypto, explained</title>
+<meta name="description" content="The NSA&#x27;s AI-triggered post-quantum warning, explained: how HTTPS, RSA and elliptic curves work, why Shor&#x27;s algorithm breaks them, how ML-KEM fixes it, and a check of 11 banks.">
+<link rel="canonical" href="https://gotherohit.github.io/AIML/explainers/is-encryption-broken/">
+<meta property="og:type" content="article"><meta property="og:title" content="Is encryption broken? HTTPS, RSA, curves, Shor and post-quantum crypto, explained">
+<meta property="og:description" content="The NSA&#x27;s AI-triggered post-quantum warning, explained: how HTTPS, RSA and elliptic curves work, why Shor&#x27;s algorithm breaks them, how ML-KEM fixes it, and a check of 11 banks."><meta property="og:url" content="https://gotherohit.github.io/AIML/explainers/is-encryption-broken/">
+<meta property="og:image" content="https://gotherohit.github.io/AIML/images/covers/pqc.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%2335d6c0'/%3E%3Cstop offset='1' stop-color='%23ff6a2b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css"><style>:root{--accent:#e5484d;--accent2:#3fb37f}
+.prose b.ok{color:#1f9d6a}</style>
+</head><body>
+<header class="topbar"><div class="in">
+<a class="brand" href="../../"><span class="mark">RK</span><span class="name">Rohit Kumar Singh</span></a>
+<div class="search" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.8 4.8-1.4 1.4-4.8-4.8A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg>
+<input id="q" type="search" placeholder="Search explainers" aria-label="Search the explainers" autocomplete="off" data-root="../../"><kbd>/</kbd>
+<div class="results" id="qres" role="listbox" hidden></div></div>
+<nav><a class="txt" href="../../#series">Series</a><a class="txt" href="../../#explainers">Explainers</a><a class="txt" href="../../#projects">Projects</a><a class="txt" href="../../#about">About</a>
+<a class="icon" data-channel target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+<a class="icon" href="https://www.linkedin.com/in/rohit-kumar-singh-621818a9/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.1 2.1 2.1 0 0 1 0 4.1zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a>
+<a class="icon" href="https://github.com/gotherohit/AIML" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a></nav>
+</div></header>
+<div class="article-head">
+<div class="crumbs"><a href="../../#explainers">Explainers</a> /</div>
+<h1>Is encryption broken? HTTPS, RSA, curves, Shor and post-quantum crypto, explained</h1>
+<p class="dek">In one week the NSA told national security systems to speed up their post-quantum move, and the trigger was AI, not a quantum computer. Here's how the locks on every login work, why two of them fall to a quantum computer, how the new lattice math fixes it, and what's actually broken (spoiler: nothing you use every day has been publicly broken).</p>
+<div class="tags" style="margin-bottom:16px"><span class="tag">Post-quantum</span><span class="tag">Encryption</span><span class="tag">ML-KEM</span><span class="tag">Shor's algorithm</span><span class="tag">Real runs</span></div>
+<div class="byline"><span class="kind deep">Deep dive</span><span>By <b>Rohit Kumar Singh</b></span><span>December 2026</span><span>11 min read</span></div>
+</div>
+<div class="videos two">
+<div class="yt" data-video="pqc-long" data-soon data-label="Full video · 11 min" data-title="Is encryption broken?"></div>
+<div class="yt vertical" data-video="pqc-short" data-soon data-label="Short" data-title="How a quantum computer would break RSA"></div>
+</div>
+<div class="layout">
+<details class="toc"><summary>Contents</summary><ol><li><a href="#the-week-that-started-it">The week that started it</a></li><li><a href="#what-actually-happens-when-you-tap-log-in">What actually happens when you tap “Log in”</a></li><li><a href="#rsa-a-padlock-you-can-mail-to-the-world">RSA: a padlock you can mail to the world</a></li><li><a href="#elliptic-curves-the-board-game-behind-x25519">Elliptic curves: the board game behind X25519</a></li><li><a href="#why-a-quantum-computer-breaks-them-shor-s-hidden">Why a quantum computer breaks them: Shor&#x27;s hidden rhythm</a></li><li><a href="#harvest-now-decrypt-later">Harvest now, decrypt later</a></li><li><a href="#the-fix-noisy-lattices-ml-kem-and-ml-dsa">The fix: noisy lattices, ML-KEM and ML-DSA</a></li><li><a href="#so-is-it-broken">So, is it broken?</a></li><li><a href="#check-your-own-bank-and-browser">Check your own bank and browser</a></li></ol></details>
+<article class="prose">
+<div class="box key"><b>The short answer</b>No: nothing you use every day has been publicly broken. But the locks on the web
+are being swapped while the door is still in use, and for most web browsing the key-exchange half of that swap has already happened.
+This page explains how the locks work, why a quantum computer threatens two of them, how the new post-quantum math fixes it,
+and how to check your own bank and browser.</div>
+
+<h2 id="the-week-that-started-it">The week that started it</h2>
+<p>In early December 2026 the NSA told the owners of America's national security systems to <b>immediately accelerate</b> their move to
+post-quantum encryption. The trigger this time wasn't a quantum computer. AI companies had disclosed discoveries to the government that affect
+some of the cryptography in use today, and the government has not said which algorithms. (The official joint statement doesn't even say
+"AI"; it says "SI", super intelligence.)</p>
+<p>It all happened in about four days:</p>
+<ul>
+<li><b>Nov 30:</b> Anthropic published four math papers. One describes a new quantum attack on the same kind of lattice math the new
+post-quantum standards are built on, found by an internal research Claude model. These papers are public; the discoveries the government is reacting to are, by reports, separate and undisclosed.</li>
+<li><b>Dec 1:</b> Cloudflare replied with a post titled "Post-quantum cryptography is still safe": running that attack on real key sizes would
+need "more resources than are available in our galaxy".</li>
+<li><b>Dec 2:</b> the NSA advisory. Cryptographer Filippo Valsorda noticed it spares only the big curves, P-384 and P-521, and concluded the common
+256-bit curves are likely broken or significantly weaker than thought. That is his inference, not an official statement.</li>
+<li><b>Dec 3:</b> Cloudflare pulled its own deadline for being fully post-quantum from 2029 to 2027. The same day, the New York Times reported that the NSA asked OpenAI and Anthropic to pause cryptography research. Neither the NSA nor the two companies has confirmed it.</li>
+</ul>
+<p>Nine companies that normally compete on everything (Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle) signed one
+joint statement telling everyone to upgrade.</p>
+<figure><img src="../../images/pqc/week.jpg" alt="A news article reporting the NSA request, stamped reported, not confirmed" loading="lazy" width="1280" height="720"><figcaption>Four days, four headlines. One of them is still unconfirmed.</figcaption></figure>
+
+<h2 id="what-actually-happens-when-you-tap-log-in">What actually happens when you tap “Log in”</h2>
+<p>To see what is at risk, stop thinking of "encryption" as one thing. A single login uses four different tools, in this order
+(TLS 1.3, the version almost every modern site uses):</p>
+<ol>
+<li><b>Key exchange.</b> Your phone and the bank agree on a secret key over Wi-Fi that anyone can listen to. Each side sends half
+(<code>ClientHello</code>, <code>ServerHello</code>); anyone listening sees both halves and still can't compute the key.</li>
+<li><b>Signature.</b> A key shared with an impostor is useless, so the bank proves who it is. It sends its certificate (already encrypted in TLS 1.3),
+then a signature over the whole conversation so far with its private key (<code>CertificateVerify</code>). Your phone trusts the certificate because it
+chains up to a root certificate already in your phone: <i>bank.com ← signed by an intermediate CA ← signed by a root CA in your trust store</i>.</li>
+<li><b>Symmetric encryption.</b> From then on, your password, your balance, every request flows through a fast cipher like <b>AES-GCM</b>.
+That whole package is HTTPS.</li>
+<li><b>Password hashing.</b> A well-run bank never stores your password. It stores a slow one-way hash of it (for example Argon2id), so even a stolen
+database is hard to crack.</li>
+</ol>
+<figure><img src="../../images/pqc/tls-cert.jpg" alt="A TLS 1.3 sequence diagram between a phone and bank.com" loading="lazy" width="1280" height="720"><figcaption>Key shares first, then the certificate chain and a signature over everything, then Finished.</figcaption></figure>
+<p>The hash below is a real one, made on my laptop. <code>m=65536</code> means every single guess costs an attacker 64 MiB of memory.</p>
+<pre><code>from argon2 import PasswordHasher
+print(PasswordHasher().hash(&quot;hunter2&quot;))</code></pre><pre class="out"><code>$argon2id$v=19$m=65536,t=3,p=4$TfvS1DXnCfRG1K+LqsKHJw$LBtq3D24HCfJln5p0udZOgX4tSC4hqe9KjUW/j/VHXE</code></pre>
+<p>"Sign in with Google" is the same signature idea: Google signs a token (a JWT) with its private key, and every app checks it with Google's
+public key. <b>Quantum computers are only a real threat to the first two tools: key exchange and signatures.</b></p>
+
+<h2 id="rsa-a-padlock-you-can-mail-to-the-world">RSA: a padlock you can mail to the world</h2>
+<p>In 1977, Rivest, Shamir and Adleman solved a problem that sounds impossible: how a total stranger can send you a secret while everyone watches.
+Their trick works like a padlock you can mail to the whole world. Anyone can snap it shut; only you have the key that opens it.
+The open padlock is your <b>public key</b>, the only key is your <b>private key</b>.</p>
+<p>The math is clock arithmetic, where numbers wrap around like hours: 15 hours after midnight is 3 o'clock (15 mod 12 = 3). A toy key:</p>
+<div class="tbl"><div class="tbl"><table><tr><th></th><th>Public key (anyone)</th><th>Private key (only you)</th></tr>
+<tr><td>made from</td><td><code>n = 61 × 53 = 3233</code>, the clock size</td><td>the two secret primes 61 and 53</td></tr>
+<tr><td>power</td><td><code>e = 17</code>, the lock power</td><td><code>d = 2753</code>, the unlock power</td></tr>
+<tr><td>example</td><td><code>65<sup>17</sup> mod 3233 = 2790</code> (locked)</td><td><code>2790<sup>2753</sup> mod 3233 = 65</code> (unlocked)</td></tr></table></div></div>
+<p>The unlock power d is worked out from (61 − 1) × (53 − 1) = 3120: 17 × 2753 = 15 × 3120 + 1. No primes, no d.
+So the whole lock is only as strong as one question: can someone take 3233 and find 61 and 53? For this tiny number a laptop does it instantly:</p>
+<pre><code>for (let p = 2n; ; p++)
+  if (3233n % p == 0n) { console.log(p, 3233n / p); break }</code></pre><pre class="out"><code>53n 61n</code></pre>
+<p>Real RSA uses a 2048-bit number. I generated one with Node and counted its digits:</p>
+<pre><code>const crypto = require(&quot;crypto&quot;)
+const { publicKey } = crypto.generateKeyPairSync(&quot;rsa&quot;, { modulusLength: 2048 })
+const n = Buffer.from(publicKey.export({ format: &quot;jwk&quot; }).n, &quot;base64url&quot;)
+console.log(BigInt(&quot;0x&quot; + n.toString(&quot;hex&quot;)).toString().length)</code></pre><pre class="out"><code>617</code></pre>
+<p>For 617 digits, the best known classical algorithms on an ordinary computer would need longer than the age of the universe.</p>
+<figure><img src="../../images/pqc/rsa-keys.jpg" alt="Public key card with n and e, private key card with the primes and d, and the 3233-hour clock" loading="lazy" width="1280" height="720"><figcaption>The public key locks, the private key unlocks, and d can only be worked out from the primes.</figcaption></figure>
+
+<h2 id="elliptic-curves-the-board-game-behind-x25519">Elliptic curves: the board game behind X25519</h2>
+<p>RSA keys kept getting bigger and slower, so for key exchange the web mostly switched to <b>elliptic curves</b>: a 256-bit curve key gives about the
+same security as a 3072-bit RSA key, about twelve times smaller.</p>
+<p>Think of a board game. Everyone starts on the same public square, G, and there is a public rule for hopping to the next square
+(draw a line, see where it hits the curve, flip). Your private key is a secret number k. Count k squares hop by hop from G and you land on Q: that's
+your public key. On a toy board (y² = x³ + 2x + 2 mod 17, which has 18 squares) with k = 7, you land on Q = 7G = (0, 6).</p>
+<figure><img src="../../images/pqc/ecc-board.jpg" alt="A toy elliptic-curve board with numbered hops from G to Q" loading="lazy" width="1280" height="720"><figcaption>Private key k = 7, public key Q = 7G. On the real board you can't count backwards.</figcaption></figure>
+<p>On a real curve the board has about 10<sup>77</sup> squares, and every hop lands somewhere random-looking, so standing on Q gives no practical way to
+work back to k. You don't hop one square at a time either: knowing k, you double your way there (G, 2G, 4G, 8G, …) in about 255 doubling steps, well under a millisecond.
+An attacker who doesn't know k has nothing to aim at.</p>
+<p><b>Key exchange in the open (ECDH):</b> you hop a secret a times, the bank hops a secret b times, you swap where you landed, and each of you hops the other's
+square by your own secret. Both land on the same square, because a hops after b hops is the same as b hops after a. A listener only ever saw the two halfway squares.
+That is ECDH; <b>X25519</b> is the most common version of it on the web.</p>
+
+<h2 id="why-a-quantum-computer-breaks-them-shor-s-hidden">Why a quantum computer breaks them: Shor's hidden rhythm</h2>
+<p>RSA and elliptic curves both rely on a one-way street: easy to go forward, infeasible to walk back. That is exactly where quantum computers come in, but not
+the way most people imagine. A quantum computer does <i>not</i> try every key at once and pick the right one.</p>
+<p>For plain guessing, the best quantum trick (Grover's algorithm) only takes the square root: a 256-bit AES key goes from 2<sup>256</sup> tries to
+2<sup>128</sup>, which is still hopeless. The real weapon is <b>Shor's algorithm</b> (1994), and it hunts for a hidden rhythm.</p>
+<p>Take a clock of 15 and keep multiplying by 7: 7, 4, 13, 1, then 7, 4, 13, 1 again. It repeats every 4 steps. Once you know the rhythm is 4,
+school algebra finishes the job: 7<sup>4</sup> − 1 = 2400 = 48 × 50, and gcd(48, 15) = 3, gcd(50, 15) = 5. The two secret primes.</p>
+<figure><img src="../../images/pqc/shor-rhythm.jpg" alt="The 15-hour clock with the sequence 7, 4, 13, 1 repeating" loading="lazy" width="1280" height="720"><figcaption>The rhythm is 4. The primes follow from it.</figcaption></figure>
+<p>For a 617-digit number, no known classical method can find that rhythm in practice. A quantum computer sets up all the steps as one wave and lets the wrong answers
+cancel each other out, so the true rhythm sticks out like a spike. Elliptic curves have the same kind of hidden rhythm, so Shor breaks them too:
+<b>RSA, X25519 and the signatures on every certificate fall to the same machine</b>. AES, SHA-256 and Argon2 have no such rhythm; Shor doesn't help against them.</p>
+
+<h2 id="harvest-now-decrypt-later">Harvest now, decrypt later</h2>
+<p>No quantum computer today is anywhere close to big enough to run Shor on real keys. So why the hurry? Because someone can record your encrypted traffic today,
+store it on cheap hard drives, and wait. That's why <b>key exchange gets upgraded first</b>: recorded traffic stays recorded forever, while a forged signature
+only matters at the moment someone checks it.</p>
+<figure><img src="../../images/pqc/hndl.jpg" alt="A timeline with recorded traffic stored on hard drives until a future year" loading="lazy" width="1280" height="720"><figcaption>Recorded today, decrypted whenever a big enough machine exists.</figcaption></figure>
+
+<h2 id="the-fix-noisy-lattices-ml-kem-and-ml-dsa">The fix: noisy lattices, ML-KEM and ML-DSA</h2>
+<p>The fix is new math with no rhythm for Shor to find. NIST picked a family built on <b>lattices</b>, basically giant grids of points. The core idea is simple:
+two equations like 3·s₁ + 2·s₂ = 19 and 1·s₁ + 4·s₂ = 13 are solved in seconds (s₁ = 5, s₂ = 2). Secretly nudge each answer by a tiny bit of noise
+(20 instead of 19, 12 instead of 13), do it across hundreds of dimensions (768 in ML-KEM-768), and the algebra falls apart: no known algorithm,
+classical or quantum, digs the secret back out in any reasonable amount of time.</p>
+<figure><img src="../../images/pqc/noise.jpg" alt="Two simple equations turning into garbage once noise is added" loading="lazy" width="1280" height="720"><figcaption>Exact equations are easy. Equations with a little hidden noise, in 768 dimensions, are not.</figcaption></figure>
+<p>And unlike RSA and curves, this problem has no hidden rhythm of the kind Shor's trick needs. No quantum algorithm is known to crack it at real-world sizes.</p>
+<p><b>ML-KEM (FIPS 203), the new key exchange</b>, works like this in a real HTTPS handshake:</p>
+<ol>
+<li>Your phone makes a fresh, one-time key pair. The public key is basically a noisy puzzle: <code>public key = A·s + noise</code>, where A is a public grid of
+numbers and s is the phone's secret.</li>
+<li>The bank uses that public key to lock up a random secret and sends it back.</li>
+<li>Only your phone, which holds the private key (s, the answer to its own puzzle), can unlock it. The secret comes out with a little noise still stuck to it,
+but the noise is so small that rounding cleans it right off.</li>
+<li>Both sides now hold the exact same secret, and the AES keys are derived from it.</li>
+</ol>
+<figure><img src="../../images/pqc/mlkem-flow.jpg" alt="Phone sends a noisy puzzle to the bank, the bank sends back a locked box" loading="lazy" width="1280" height="720"><figcaption>The phone sends the puzzle; the bank sends back the locked box; only the phone's private key opens it.</figcaption></figure>
+<p>You can see those roles on the wire. A trace of a real handshake from my laptop (OpenSSL 3.5.7, Dec 6, 2026) shows the client side sending
+1216 bytes (the 1184-byte ML-KEM-768 public key + 32 bytes of X25519) and the server answering with 1120 bytes (the 1088-byte ML-KEM ciphertext + 32 bytes of X25519).
+Node 24 (24.7 and later) has ML-KEM built in:</p>
+<pre><code>const crypto = require(&quot;crypto&quot;)
+const { publicKey, privateKey } = crypto.generateKeyPairSync(&quot;ml-kem-768&quot;)
+const { sharedKey, ciphertext } = crypto.encapsulate(publicKey)
+console.log(crypto.decapsulate(privateKey, ciphertext).equals(sharedKey))</code></pre><pre class="out"><code>true</code></pre>
+<p><b>Signatures</b> get the same treatment with <b>ML-DSA</b> (FIPS 204): once certificates switch over, the bank will sign with an ML-DSA private key and your
+phone will check it with the public key, the same steps as today on lattice math. That half hasn't reached the public web yet: publicly trusted certificates are still RSA or ECDSA, and post-quantum certificates are only in experiments.
+There is also a backup, <b>SLH-DSA</b> (FIPS 205), built only from hash functions, in case anyone ever finds a crack in lattices.</p>
+<p>The key-exchange half you're probably already using: Chrome, Safari and Cloudflare use a <b>hybrid</b> handshake called <code>X25519MLKEM768</code>, which
+feeds both an X25519 secret and an ML-KEM secret into the key schedule, so an attacker has to break both the old curve and the new lattice.</p>
+<figure><img src="../../images/pqc/hybrid.jpg" alt="Two padlocks, X25519 plus ML-KEM-768" loading="lazy" width="1280" height="720"><figcaption>Hybrid: the old curve and the new lattice together.</figcaption></figure>
+
+<h2 id="so-is-it-broken">So, is it broken?</h2>
+<p><b>No: nothing you use every day has been publicly broken.</b></p>
+<ul>
+<li>Anthropic's attack is a real quantum algorithm against lattice problems, but it only gets faster than older attacks at key sizes far larger than anything
+deployed (Cloudflare called it "galactic"). The post-quantum standards stay exactly as they are.</li>
+<li>The part nobody outside the government knows is the NSA side. The government says the AI findings are not an immediate and widespread threat, but won't name
+the algorithms, and the 256-bit-curve theory comes from experts reading between the lines, not from any official confirmation.</li>
+</ul>
+<p>That is the real story: the threat used to be a giant quantum computer far in the future, and now AI is reading the math itself, much sooner than most people expected.</p>
+<div class="box"><b>If you're a developer</b>Keep TLS libraries and runtimes updated, so you get the hybrid handshake for free. Don't invent your own crypto.
+And build your systems so swapping an algorithm is a configuration change, not a rewrite.</div>
+
+<h2 id="check-your-own-bank-and-browser">Check your own bank and browser</h2>
+<p>I ran one check against the online-banking login servers of eleven big banks (Dec 6, 2026, OpenSSL 3.5 default settings). Eight already use the hybrid
+post-quantum handshake; three are still on the old curves:</p>
+<div class="tbl"><div class="tbl"><table><tr><th>Server</th><th>Key exchange</th><th>Protocol</th></tr><tr><td><code>connect.secure.wellsfargo.com</code></td><td><b class=ok>X25519MLKEM768</b></td><td>TLS 1.3</td></tr><tr><td><code>netbanking.hdfcbank.com</code></td><td><b class=ok>X25519MLKEM768</b></td><td>TLS 1.3</td></tr><tr><td><code>netbanking.kotak.com</code></td><td><b class=ok>X25519MLKEM768</b></td><td>TLS 1.3</td></tr><tr><td><code>onlinebanking.usbank.com</code></td><td><b class=ok>X25519MLKEM768</b></td><td>TLS 1.3</td></tr><tr><td><code>secure.bankofamerica.com</code></td><td><b class=ok>X25519MLKEM768</b></td><td>TLS 1.3</td></tr><tr><td><code>secure.chase.com</code></td><td><b class=ok>X25519MLKEM768</b></td><td>TLS 1.3</td></tr><tr><td><code>verified.capitalone.com</code></td><td><b class=ok>X25519MLKEM768</b></td><td>TLS 1.3</td></tr><tr><td><code>www.hsbc.co.uk</code></td><td><b class=ok>X25519MLKEM768</b></td><td>TLS 1.3</td></tr><tr><td><code>online.citi.com</code></td><td>X25519</td><td>TLS 1.2</td></tr><tr><td><code>retail.onlinesbi.sbi</code></td><td>X25519</td><td>TLS 1.3</td></tr><tr><td><code>infinity.icicibank.com</code></td><td>P-256</td><td>TLS 1.2</td></tr></table></div></div>
+<p>The script asks each server what key exchange it agrees to with OpenSSL's defaults:</p>
+<pre><code>#!/bin/bash
+# one-line check per site: which key exchange does OpenSSL 3.5 (default settings) end up with?
+for h in &quot;$@&quot;; do
+  ( r=$(echo Q | timeout 15 openssl s_client -connect $h:443 -servername $h 2&gt;&amp;1)
+    g=$(echo &quot;$r&quot; | grep -m1 &quot;Negotiated TLS1.3 group&quot; | sed &#x27;s/.*group: //&#x27;)
+    [ -z &quot;$g&quot; ] &amp;&amp; g=$(echo &quot;$r&quot; | grep -m1 &quot;Peer Temp Key&quot; | sed &#x27;s/.*Key: //;s/,.*//&#x27;)
+    p=$(echo &quot;$r&quot; | grep -m1 &quot;^Protocol&quot; | sed &#x27;s/.*: //&#x27;)
+    [ -z &quot;$g$p&quot; ] &amp;&amp; g=&quot;(no answer)&quot;
+    echo &quot;$h | $g | $p&quot; ) &amp;
+done; wait</code></pre>
+<p>Try it on your own bank (needs OpenSSL 3.5 or newer; check with <code>openssl version</code>):</p>
+<pre><code>openssl s_client -connect yourbank.com:443</code></pre>
+<p>and look for <code>Negotiated TLS1.3 group: X25519MLKEM768</code> (type Q and press Enter to quit; on a TLS 1.2 server, look at "Peer Temp Key" instead). For your browser, open
+<a href="https://pq.cloudflareresearch.com">pq.cloudflareresearch.com</a>. In Chrome 158 it says "You are using X25519MLKEM768 which is post-quantum secure."</p>
+<figure><img src="../../images/pqc/browser.jpg" alt="Cloudflare&#x27;s post-quantum test page saying the browser uses X25519MLKEM768" loading="lazy" width="1280" height="720"><figcaption>Checked in Chrome 158, Dec 6, 2026.</figcaption></figure>
+
+<h2 id="sources">Sources</h2><ul class="sources">
+<li>ONCD, NSA and CISA, <a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">Joint statement on recent advances in cryptographic and cybersecurity capabilities</a></li>
+<li><a href="https://openai.com/index/joint-statement-post-quantum-cryptography/">Joint industry statement on post-quantum cryptography</a> (nine signatories)</li>
+<li>Anthropic, <a href="https://github.com/anthropics/formal-math/tree/main/lattices">lattice papers and Lean formalization</a></li>
+<li>Cloudflare, <a href="https://blog.cloudflare.com/pq-is-still-safe/">Post-quantum cryptography is still safe</a>, <a href="https://blog.cloudflare.com/project-quantum-leap/">Project Quantum Leap</a> (the 2027 deadline), and the <a href="https://pq.cloudflareresearch.com">post-quantum test page</a></li>
+<li>Filippo Valsorda, <a href="https://words.filippo.io/nsa-advisory/">on the NSA advisory</a></li>
+<li>MIT Technology Review, <a href="https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually/">Anthropic's bombshell cryptography breakthrough is kind of fine, actually</a></li>
+<li>Gizmodo, <a href="https://gizmodo.com/nsa-asks-ai-labs-to-please-stop-trying-to-break-cryptography-2000848817">on the reported (unconfirmed) pause request</a></li>
+<li>NIST, <a href="https://csrc.nist.gov/projects/post-quantum-cryptography">Post-quantum cryptography</a>: FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA)</li>
+<li>IETF, <a href="https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/">Post-quantum hybrid ECDHE-MLKEM key agreement for TLS 1.3</a>; RFC 8446 (TLS 1.3)</li>
+<li>P. Shor, Algorithms for quantum computation: discrete logarithms and factoring (1994); R. Rivest, A. Shamir, L. Adleman, A method for obtaining digital signatures and public-key cryptosystems (1978)</li>
+<li>Runs: Node 24.21 (OpenSSL 3.5.8 inside), OpenSSL 3.5.7, argon2-cffi 25.1, headless Chrome 158, December 6, 2026</li>
+</ul>
+<div class="endcard"><h3><span data-live="pqc-long" data-live-text="Watch the full video">Video coming soon</span></h3><p><span data-live="pqc-long" data-live-text="The full video shows every step in motion, from the TLS handshake to the bank scan.">The full video and a Short on this topic are on the way. Subscribe to get them when they're out.</span></p>
+<div class="actions"><a class="btn ytbtn" data-watch="pqc-long" data-soon target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>Watch on YouTube</a>
+<a class="btn" data-channel target="_blank" rel="noopener">Subscribe</a>
+<a class="btn" href="https://www.linkedin.com/in/rohit-kumar-singh-621818a9/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.1 2.1 2.1 0 0 1 0 4.1zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>Follow on LinkedIn</a></div></div>
+<a class="next" href="../structured-outputs/"><span>Next explainer</span><b>How AI guarantees perfect JSON →</b></a>
+</article>
+</div>
+
+<footer class="site"><div class="in"><span>© 2026 Rohit Kumar Singh</span>
+<span><a href="https://www.linkedin.com/in/rohit-kumar-singh-621818a9/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/gotherohit/AIML" target="_blank" rel="noopener">GitHub</a> · <a href="mailto:rohitkrsingh2000@gmail.com">Email</a></span>
+<p class="ai-note"><b>About AI assistance:</b> the articles and code on this site are developed with the help of AI tools. Explanations are refined through in-depth conversations with AI, and code is written with AI assistance. Experiments are run for real, results come from that code, and claims are checked against the cited sources.</p></div></footer>
+<script src="../../assets/site.js"></script>
+</body></html>
