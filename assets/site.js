@@ -60,6 +60,7 @@ function showPlayer(el, id) {
   b.setAttribute("aria-label", "Play: " + el.dataset.title);
   b.innerHTML = `<span class="ic"></span><span class="label">${label}</span>${el.dataset.title}`;
   b.onclick = () => {
+    trackEvent("video_play", { video: el.dataset.video || id, label, title: (el.dataset.title || "").slice(0, 80), page: pagePath() });
     el.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${el.dataset.title}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
   };
   el.appendChild(b);
@@ -232,4 +233,121 @@ if (toc) {
   drop.addEventListener("mouseleave", () => { drop.classList.remove("closed"); });
   document.addEventListener("click", (e) => { if (!drop.contains(e.target)) setOpen(false, false); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false, true); });
+})();
+
+// Analytics (Umami): passive event tracking for video clicks, scroll depth, sections, tool clicks, search & outbound links.
+function pagePath() {
+  return (location.pathname || "/").replace(/^\/AIML(?=\/|$)/, "") || "/";
+}
+function trackEvent(name, data) {
+  try {
+    if (window.umami && typeof window.umami.track === "function") window.umami.track(name, data);
+  } catch {}
+}
+(() => {
+  const page = pagePath();
+
+  // Current visible section heading/id (used to enrich scroll milestones with which part of the page was reached).
+  const sectionEls = [...document.querySelectorAll("article h2[id], main section[id]")];
+  function currentSection() {
+    if (!sectionEls.length) return "";
+    let cur = sectionEls[0];
+    for (const el of sectionEls) {
+      if (el.getBoundingClientRect().top <= innerHeight * 0.45) cur = el;
+    }
+    return cur.id || "";
+  }
+
+  // Scroll depth milestones: 25%, 50%, 75%, 100% (each fired at most once per page load).
+  const firedDepths = new Set();
+  let scrollRaf = 0;
+  function checkScroll() {
+    scrollRaf = 0;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    if (max < 200) return;
+    const pct = Math.min(100, Math.round((scrollY / max) * 100));
+    for (const m of [25, 50, 75, 100]) {
+      if (pct >= m && !firedDepths.has(m)) {
+        firedDepths.add(m);
+        const sec = currentSection();
+        trackEvent("scroll_depth", sec ? { depth: m + "%", section: sec, page } : { depth: m + "%", page });
+      }
+    }
+  }
+  addEventListener("scroll", () => { if (!scrollRaf) scrollRaf = requestAnimationFrame(checkScroll); }, { passive: true });
+
+  // Classify tool-related links (Astra, FrameVoice, Content Studio).
+  function classifyTool(href, el) {
+    const low = href.toLowerCase();
+    if (low.includes("framevoice.pages.dev")) return { tool: "framevoice", action: "open_app" };
+    if (/(?:^|\/)framevoice\/?$/.test(low)) return { tool: "framevoice", action: "docs" };
+    if (low.includes("npmjs.com/package/@gotherohit/astra")) return { tool: "astra", action: "npm" };
+    if (low.includes("github.com/gotherohit/astra")) return { tool: "astra", action: "github" };
+    if (/(?:^|\/)astra\/?$/.test(low)) return { tool: "astra", action: "docs" };
+    if (low.includes("github.com/gotherohit/content-studio/releases")) return { tool: "content-studio", action: "download" };
+    if (low.includes("github.com/gotherohit/content-studio")) return { tool: "content-studio", action: "github" };
+    if (/(?:^|\/)content-studio\/?$/.test(low)) return { tool: "content-studio", action: "docs" };
+    const card = el.closest(".tool-card[id]");
+    if (card) return { tool: card.id, action: (el.textContent || "click").trim().slice(0, 40) };
+    return null;
+  }
+
+  document.addEventListener("click", (e) => {
+    const a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a) return;
+    const href = a.getAttribute("href") || "";
+    const abs = a.href || "";
+
+    // 1. Search result click
+    if (a.classList.contains("hit") && a.closest("#qres")) {
+      const qEl = document.getElementById("q");
+      trackEvent("search_click", { query: (qEl ? qEl.value.trim() : "").slice(0, 60), target: href.slice(0, 100), page });
+      return;
+    }
+
+    // 2. Table of contents & page section jumps
+    if (a.closest(".toc") || (href.startsWith("#") && href.length > 1) || (a.closest("header nav") && href.includes("#"))) {
+      const hash = href.includes("#") ? href.slice(href.indexOf("#") + 1) : "";
+      if (hash) {
+        trackEvent("section_click", { section: hash, label: (a.textContent || "").trim().slice(0, 60), page });
+        return;
+      }
+    }
+
+    // 3. YouTube watch links & channel subscribe links
+    if (a.hasAttribute("data-watch")) {
+      trackEvent("video_link_click", { video: a.dataset.watch, page });
+      return;
+    }
+    if (a.hasAttribute("data-channel")) {
+      const where = a.closest("header") ? "header" : a.closest(".hero") ? "hero" : "about";
+      trackEvent("youtube_channel_click", { where, page });
+      return;
+    }
+    if (/youtube\.com\/(watch|shorts)|youtu\.be\//.test(abs)) {
+      trackEvent("video_link_click", { video: videoId(abs) || abs.slice(0, 80), page });
+      return;
+    }
+
+    // 4. Tool pages & tool CTAs (Astra, FrameVoice, Content Studio)
+    const tool = classifyTool(abs || href, a);
+    if (tool) {
+      const where = a.closest("header") ? "nav" : a.closest(".tool-card") ? "home_card" : "page";
+      trackEvent("tool_click", { tool: tool.tool, action: tool.action, where, page });
+      return;
+    }
+
+    // 5. Key outbound links (Colab notebooks, GitHub, LinkedIn, X, email)
+    if (abs.startsWith("mailto:")) {
+      trackEvent("outbound_click", { kind: "email", page });
+    } else if (abs.includes("colab.research.google.com")) {
+      trackEvent("outbound_click", { kind: "colab", label: (a.textContent || "").trim().slice(0, 60), page });
+    } else if (abs.includes("github.com/")) {
+      trackEvent("outbound_click", { kind: "github", target: abs.replace(/^https?:\/\/github\.com\//, "").slice(0, 80), page });
+    } else if (abs.includes("linkedin.com/")) {
+      trackEvent("outbound_click", { kind: "linkedin", page });
+    } else if (abs.includes("x.com/")) {
+      trackEvent("outbound_click", { kind: "x", page });
+    }
+  }, { passive: true });
 })();
