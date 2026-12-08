@@ -1,20 +1,20 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Content Studio Documentation (v0.42.0) · Local Video Research &amp; Recording Workspace</title>
-<meta name="description" content="Complete technical documentation for Content Studio: Windows desktop installer, projects as folders, web/PDF/slide sources, passage linking and source map, beat-based recording, Presenter window, RNNoise audio cleaning, 16:9/9:16 4K MP4 export, Vajra AI research agent with Skills &amp; MCP, and local security.">
+<title>Content Studio Documentation (v0.42.0) · Local Video Research &amp; Recording Workspace by MORE</title>
+<meta name="description" content="User guide for Content Studio by MORE: Windows desktop installer, projects as folders, web/PDF/slide sources, passage linking and source map, beat-based recording, Presenter window, RNNoise audio cleaning, 16:9/9:16 4K MP4 export, Vajra AI research agent with Skills &amp; MCP, and local security.">
 <link rel="canonical" href="https://gotherohit.github.io/AIML/content-studio/">
-<meta property="og:type" content="article"><meta property="og:title" content="Content Studio Documentation (v0.42.0) · Local Video Research &amp; Recording Workspace">
-<meta property="og:description" content="Complete technical documentation for Content Studio: Windows desktop installer, projects as folders, web/PDF/slide sources, passage linking and source map, beat-based recording, Presenter window, RNNoise audio cleaning, 16:9/9:16 4K MP4 export, Vajra AI research agent with Skills &amp; MCP, and local security."><meta property="og:url" content="https://gotherohit.github.io/AIML/content-studio/">
+<meta property="og:type" content="article"><meta property="og:title" content="Content Studio Documentation (v0.42.0) · Local Video Research &amp; Recording Workspace by MORE">
+<meta property="og:description" content="User guide for Content Studio by MORE: Windows desktop installer, projects as folders, web/PDF/slide sources, passage linking and source map, beat-based recording, Presenter window, RNNoise audio cleaning, 16:9/9:16 4K MP4 export, Vajra AI research agent with Skills &amp; MCP, and local security."><meta property="og:url" content="https://gotherohit.github.io/AIML/content-studio/">
 <meta property="og:image" content="https://gotherohit.github.io/AIML/images/covers/rope.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%2335d6c0'/%3E%3Cstop offset='1' stop-color='%23ff6a2b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css"><style>
-:root{--accent:#35d6c0;--accent2:#ffb454}
+:root{--accent:#38bdf8;--accent2:#f26522}
 .tool-hero-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 8px}
 .tool-cmd{display:inline-flex;align-items:center;gap:10px;background:#101217;border:1px solid var(--line2);border-radius:10px;padding:9px 14px;font:500 14px var(--mono);color:#f8fafc}
-.tool-cmd .p{color:#35d6c0;user-select:none}
-.cs-rule{height:3px;width:120px;border-radius:2px;background:linear-gradient(90deg,#35d6c0,#ffb454);margin:14px 0 18px}
+.tool-cmd .p{color:#f26522;user-select:none}
+.more-split{height:3px;width:120px;border-radius:2px;background:linear-gradient(90deg,#f26522 0 50%,#38bdf8 50% 100%);margin:14px 0 18px}
 .prose .cmd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
 @media (max-width:680px){.prose .cmd-grid{grid-template-columns:1fr}}
 .prose .cmd-card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
@@ -30,7 +30,7 @@
 <div class="search" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.8 4.8-1.4 1.4-4.8-4.8A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg>
 <input id="q" type="search" placeholder="Search explainers" aria-label="Search the explainers" autocomplete="off" data-root="../"><kbd>/</kbd>
 <div class="results" id="qres" role="listbox" hidden></div></div>
-<nav><a class="txt" href="../#series">Series</a><a class="txt" href="../#explainers">Explainers</a><div class="nav-drop"><button type="button" class="txt nav-drop-btn" aria-haspopup="true" aria-expanded="false">Tools <span class="chev" aria-hidden="true">▾</span></button><div class="nav-menu" role="menu"><a role="menuitem" href="../astra/"><b>Astra <span class="more-pill">by MORE</span></b><span>Agentic terminal harness (CLI)</span></a><a role="menuitem" href="../framevoice/"><b>FrameVoice <span class="more-pill">by MORE</span></b><span>Local-first video review PWA</span></a><a role="menuitem" href="../content-studio/"><b>Content Studio</b><span>Local video research &amp; recording app</span></a><div class="nav-sep"></div><a role="menuitem" class="nav-all" href="../#tools">All Tools Overview &rarr;</a></div></div><a class="txt" href="../#projects">Projects</a><a class="txt" href="../#about">About</a>
+<nav><a class="txt" href="../#series">Series</a><a class="txt" href="../#explainers">Explainers</a><div class="nav-drop"><button type="button" class="txt nav-drop-btn" aria-haspopup="true" aria-expanded="false">Tools <span class="chev" aria-hidden="true">▾</span></button><div class="nav-menu" role="menu"><a role="menuitem" href="../astra/"><b>Astra <span class="more-pill">by MORE</span></b><span>Agentic terminal harness (CLI)</span></a><a role="menuitem" href="../framevoice/"><b>FrameVoice <span class="more-pill">by MORE</span></b><span>Local-first video review PWA</span></a><a role="menuitem" href="../content-studio/"><b>Content Studio <span class="more-pill">by MORE</span></b><span>Local video research &amp; recording app</span></a><div class="nav-sep"></div><a role="menuitem" class="nav-all" href="../#tools">All Tools Overview &rarr;</a></div></div><a class="txt" href="../#projects">Projects</a><a class="txt" href="../#about">About</a>
 <a class="icon" data-channel target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
 <a class="icon" href="https://www.linkedin.com/in/rohit-kumar-singh-621818a9/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.1 2.1 2.1 0 0 1 0 4.1zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a>
 <a class="icon" href="https://github.com/gotherohit/AIML" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a></nav>
@@ -38,54 +38,41 @@
 <div class="article-head">
 <div class="crumbs"><a href="../#tools">Tools</a> / Content Studio</div>
 <h1>Content Studio Documentation</h1>
-<p class="dek">Complete reference for <b>Content Studio</b> — a single-screen local workspace for researching, structuring, recording, and exporting technical videos from one folder on disk.</p>
-<div class="cs-rule"></div>
-<div class="tags" style="margin-bottom:16px"><span class="tag">v0.42.0</span><span class="tag">Windows Desktop</span><span class="tag">Electron</span><span class="tag">Vajra AI</span><span class="tag">4K MP4 Export</span></div>
+<p class="dek">User guide for <b>Content Studio</b> — a single-screen local workspace for researching, structuring, recording, and exporting technical videos from one folder on disk, built by MORE.</p>
+<div class="more-split"></div>
+<div class="tags" style="margin-bottom:16px"><span class="tag">v0.42.0</span><span class="tag">by MORE</span><span class="tag">Windows Desktop</span><span class="tag">Vajra AI</span><span class="tag">4K MP4 Export</span></div>
 <div class="tool-hero-bar">
-<span class="tool-cmd"><span class="p">&darr;</span> ContentStudio-Setup-0.42.0.exe</span>
-<a class="btn primary" href="https://github.com/gotherohit/content-studio/releases" target="_blank" rel="noopener">Download Release</a>
+<a class="btn primary" href="https://github.com/gotherohit/content-studio/releases" target="_blank" rel="noopener">Download Installer (v0.42.0)</a>
 <a class="btn" href="https://github.com/gotherohit/content-studio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub Repo</a>
 <a class="btn" href="https://github.com/gotherohit/content-studio/blob/main/docs/guide.md" target="_blank" rel="noopener">Full Repo Guide</a>
 </div>
-<div class="byline"><span class="kind docs">Docs</span><span>Version <b>v0.42.0</b></span><span>Windows Desktop (Electron) · MIT</span><span>9 min read</span></div>
+<div class="byline"><span class="kind docs">Docs</span><span>Version <b>v0.42.0</b></span><span>Windows Desktop · MIT</span><span>9 min read</span></div>
 </div>
 <div class="layout">
-<details class="toc"><summary>Contents</summary><ol><li><a href="#installation-updates-running-from-source">Installation, Updates &amp; Running from Source</a></li><li><a href="#projects-as-folders">Projects as Folders</a></li><li><a href="#sources-drawing-linking-source-map">Sources, Drawing, Linking &amp; Source Map</a></li><li><a href="#beats-present-mode-presenter-window">Beats, Present Mode &amp; Presenter Window</a></li><li><a href="#recording-beats-exporting-mp4-pdf">Recording Beats &amp; Exporting MP4 / PDF</a></li><li><a href="#workspace-layout-14-pane-types">Workspace Layout &amp; 14 Pane Types</a></li><li><a href="#research-with-vajra-skills-mcp">Research with Vajra, Skills &amp; MCP</a></li><li><a href="#models-encrypted-keys-local-security">Models, Encrypted Keys &amp; Local Security</a></li><li><a href="#keyboard-shortcuts-reference">Keyboard Shortcuts Reference</a></li></ol></details>
+<details class="toc"><summary>Contents</summary><ol><li><a href="#installing-updating-running-from-source">Installing, Updating &amp; Running from Source</a></li><li><a href="#projects-as-folders">Projects as Folders</a></li><li><a href="#sources-drawing-linking-source-map">Sources, Drawing, Linking &amp; Source Map</a></li><li><a href="#beats-present-mode-presenter-window">Beats, Present Mode &amp; Presenter Window</a></li><li><a href="#recording-beats-exporting-mp4-pdf">Recording Beats &amp; Exporting MP4 / PDF</a></li><li><a href="#workspace-layout-14-pane-types">Workspace Layout &amp; 14 Pane Types</a></li><li><a href="#research-with-vajra-skills-mcp">Research with Vajra, Skills &amp; MCP</a></li><li><a href="#models-encrypted-keys-local-security">Models, Encrypted Keys &amp; Local Security</a></li><li><a href="#keyboard-shortcuts-reference">Keyboard Shortcuts Reference</a></li></ol></details>
 <article class="prose">
 <div class="box key"><b>At a glance</b>
-Content Studio is a single-screen, local-first Windows desktop workspace (Electron + Express + React) for taking a technical video from raw research to a recorded or exported cut.
+Content Studio is a single-screen, local-first Windows desktop workspace built by MORE for taking a technical video from raw research to a recorded or exported cut.
 Each project lives in a self-contained folder you choose on disk, combining live web sources, PDFs, slides, code, JupyterLab, an Excalidraw canvas, a real terminal, an interactive source map, a tool-using research agent (<b>Vajra</b>) with Skills &amp; MCP, a Beat-based running order with an off-camera Presenter window, RNNoise voice cleaning, and direct 16:9 / 9:16 MP4 export up to 4K.</div>
 
-<h2 id="installation-updates-running-from-source">Installation, Updates &amp; Running from Source</h2>
+<h2 id="installing-updating-running-from-source">Installing, Updating &amp; Running from Source</h2>
 
 <h3>Windows desktop installer (recommended)</h3>
-<p>Download the latest <code>ContentStudio-Setup-0.42.0.exe</code> from <a href="https://github.com/gotherohit/content-studio/releases" target="_blank" rel="noopener">GitHub Releases</a> and run it.</p>
+<p>Download <code>ContentStudio-Setup-0.42.0.exe</code> from <a href="https://github.com/gotherohit/content-studio/releases" target="_blank" rel="noopener">GitHub Releases</a> and run it.</p>
 <div class="box warn"><b>Unsigned installer &amp; Windows SmartScreen / Smart App Control</b>
-The Windows installer is currently unsigned. On first launch, Windows SmartScreen prompts for confirmation—choose <b>More info &rarr; Run anyway</b>. On Windows 11 systems with <b>Smart App Control</b> turned On, Windows may block unsigned installers per release; running from source via <code>npm run desktop</code> avoids the installer completely.</div>
+The Windows installer is currently unsigned. On first launch, Windows SmartScreen asks for confirmation—choose <b>More info &rarr; Run anyway</b>. On Windows 11 PCs with <b>Smart App Control</b> enabled, Windows may block unsigned installers per release; running from source below avoids the installer completely.</div>
 
 <h3>Automatic background updates</h3>
-<p>Content Studio checks GitHub Releases on launch, every 6 hours, or immediately when you click <b>Check for updates</b> in <b>Settings &rarr; Updates</b>. Downloads run in the background and stop once ready—updates only install when you click <b>Restart and install</b> or on the next launch, so the app never restarts mid-recording.</p>
+<p>Content Studio checks GitHub Releases on launch, every 6 hours, or immediately when you click <b>Check for updates</b> in <b>Settings &rarr; Updates</b>. Downloads run in the background and wait until you click <b>Restart and install</b> or relaunch—the app never restarts mid-recording.</p>
 
-<h3>Run from source</h3>
+<h3>Run from source (optional)</h3>
+<p>The public repository contains only application code (never any user projects or API keys; everything you create stays in your own folders and <code>~/.content-studio/</code>):</p>
 <pre><code>git clone https://github.com/gotherohit/content-studio.git
 cd content-studio
 npm install
 npm --prefix client install
-cp .env.example .env      # optional; providers are configured inside Settings
-npm run desktop           # builds the client and launches the Electron app</code></pre>
-<ul>
-<li><b>Hot-reload development:</b> <code>npm run dev:desktop</code> runs Vite alongside the Electron window.</li>
-<li><b>Build a local Windows installer:</b> <code>npm run dist</code> outputs <code>release/ContentStudio-Setup-&lt;version&gt;.exe</code>.</li>
-<li><b>Browser mode caveat:</b> <code>npm run dev</code> opens at <code>http://localhost:5173</code> in a normal browser, but Browser/Embed panes fall back to a server proxy, and auto-updates, desktop PDF/MP4 beat exports, Window interaction, and OS key encryption require the desktop app.</li>
-</ul>
-
-<h3>Why a desktop app instead of browser tabs</h3>
-<p>Panes inside the desktop app are real Chromium views rather than plain iframes:</p>
-<ul>
-<li><b>Authenticated sites just load:</b> Google Colab, Drive, OneDrive, and Kaggle render with real sign-ins persisted in <code>~/.content-studio/browser/</code>—Content Studio never sees your password.</li>
-<li><b>Local harnesses work natively:</b> Paste a local app URL with its one-time token and it runs with its real origin and cookies.</li>
-<li><b>Native OS folder picker:</b> Selecting project directories and code repositories opens the operating system's own dialog.</li>
-</ul>
+npm run desktop</code></pre>
+<p>Running in a desktop window gives you real Chromium panes (so signed-in sites like Google Colab, Drive, OneDrive, and Kaggle load cleanly, and local dev apps work with their one-time token URLs), native OS folder picking, desktop MP4/PDF beat exports, Window control, auto-updates, and OS-encrypted API keys.</p>
 
 <h2 id="projects-as-folders">Projects as Folders</h2>
 <p>When you create a project, you pick a parent directory and Content Studio creates a dedicated subfolder inside it (for example <code>D:\Videos\how-git-stores-code</code>). Because deleting a project removes only that folder—and refuses any folder without a <code>project.json</code>—nothing else in your workspace is at risk.</p>
@@ -100,7 +87,7 @@ npm run desktop           # builds the client and launches the Electron app</cod
 <p>The project folder is also the default working directory for the <b>Terminal</b>, <b>Code</b>, and <b>Jupyter</b> panes. Drop a file into <code>sources/</code> from Explorer and it is adopted on next open; removing a file source moves it safely to the Windows Recycle Bin. Use the sidebar gear to move a project folder or re-open an existing project restored from backup.</p>
 
 <h2 id="sources-drawing-linking-source-map">Sources, Drawing, Linking &amp; Source Map</h2>
-<p>Paste any URL in the top bar, click <b>File</b>, or drag files onto the window. Supported sources include live web pages (Original or Reader view), PowerPoint decks (<code>.pptx</code>/<code>.ppt</code> rendered faithfully via PowerPoint COM automation or LibreOffice fallback), PDFs (Document or Slides mode with arrow-key paging and text selection), Markdown (document or <code>---</code> slides), Jupyter notebooks, images, audio, video (<code>.mp4</code>, <code>.webm</code>, <code>.mov</code>, <code>.m4v</code>), CSV/TSV tables, and code/JSON/HTML.</p>
+<p>Paste any URL in the top bar, click <b>File</b>, or drag files onto the window. Supported sources include live web pages (Original or Reader view), PowerPoint decks (<code>.pptx</code>/<code>.ppt</code> rendered faithfully via PowerPoint or LibreOffice fallback), PDFs (Document or Slides mode with arrow-key paging and text selection), Markdown (document or <code>---</code> slides), Jupyter notebooks, images, audio, video (<code>.mp4</code>, <code>.webm</code>, <code>.mov</code>, <code>.m4v</code>), CSV/TSV tables, and code/JSON/HTML.</p>
 
 <h3>Reading, highlighting &amp; drawing</h3>
 <ul>
@@ -124,15 +111,15 @@ npm run desktop           # builds the client and launches the Electron app</cod
 <h2 id="recording-beats-exporting-mp4-pdf">Recording Beats &amp; Exporting MP4 / PDF</h2>
 
 <h3>Voice recording with RNNoise</h3>
-<p>Click the microphone button on any beat to record narration directly over it via Windows DirectShow (with browser fallback):</p>
+<p>Click the microphone button on any beat to record narration directly over it via Windows audio capture (with browser fallback):</p>
 <ul>
 <li><b>Level &amp; room checks:</b> Adjust microphone boost (<code>&minus;12</code> to <code>+24 dB</code>), run 5-second <b>Auto</b> calibration targeting <code>&minus;6 dB</code> peaks, and run 3-second <b>Check the room</b> to measure background noise and pick a preset. Warns on clipping or low-bitrate Bluetooth headset fallback.</li>
-<li><b>5 audio processing presets:</b> <b>Original</b> (lossless FLAC, no Studio filters), <b>Off</b> (rumble filter + loudness only), <b>Light</b> (default spectral steady-noise reduction + gentle leveling), <b>Strong</b> (adds Xiph <b>RNNoise</b> WebAssembly speech denoising via <code>@shiguredo/rnnoise-wasm</code>), and <b>Custom</b> (rumble Hz, static/hiss removal, speech/pause cleanup, pause attenuation, compression, and target loudness defaulting to <code>&minus;16 LUFS</code> with <code>&minus;1.5 dB</code> peak ceiling). Originals are kept so you can re-clean anytime without re-recording.</li>
+<li><b>5 audio processing presets:</b> <b>Original</b> (lossless FLAC, no Studio filters), <b>Off</b> (rumble filter + loudness only), <b>Light</b> (default spectral steady-noise reduction + gentle leveling), <b>Strong</b> (adds Xiph <b>RNNoise</b> speech denoising), and <b>Custom</b> (rumble Hz, static/hiss removal, speech/pause cleanup, pause attenuation, compression, and target loudness defaulting to <code>&minus;16 LUFS</code> with <code>&minus;1.5 dB</code> peak ceiling). Originals are kept so you can re-clean anytime without re-recording.</li>
 <li><b>Screen takes:</b> Record a live take of the studio window while scrolling, demoing, or talking (with optional voice). Switch between <b>Fit</b> (whole window) and <b>Fill</b> (crop to 16:9 without bars) anytime, or click <b>Save as MP4</b> for a standalone clip.</li>
 </ul>
 
 <h3>Direct MP4 &amp; PDF beat export</h3>
-<p>Click the download button beside <b>+ Beat</b> to render your running order automatically using bundled <code>ffmpeg-static</code> (H.264 High profile + 48 kHz AAC MP4 with fast-start index, or one-page-per-beat PDF):</p>
+<p>Click the download button beside <b>+ Beat</b> to render your running order automatically as a YouTube-ready MP4 (H.264 High profile + 48 kHz AAC with fast-start index) or one-page-per-beat PDF:</p>
 <div class="tbl"><table>
 <thead><tr><th>Setting</th><th>Options</th></tr></thead>
 <tbody>
@@ -152,8 +139,8 @@ npm run desktop           # builds the client and launches the Electron app</cod
 <tr><td><b>Source map</b></td><td>Interactive relationship graph between sources and passages; can be captured cleanly inside beats.</td></tr>
 <tr><td><b>Files</b></td><td>Browse/edit any folder on disk (up to 50 MB; syntax colors up to 5 MB; read-only padlock; Recycle Bin deletes; line highlights + crosshair <b>Focus</b> dimming for camera beats).</td></tr>
 <tr><td><b>Vajra</b></td><td>Tool-using AI research agent with project/global conversations, task plans, Skills, and MCP servers.</td></tr>
-<tr><td><b>Terminal</b></td><td>Real local shell via <code>node-pty</code> (defaults to PowerShell on Windows; configurable with <code>RS_SHELL</code>).</td></tr>
-<tr><td><b>Jupyter</b></td><td>Managed JupyterLab server on loopback port <code>8890</code> (auto-picks free port if busy) with kernel-safe folder switching.</td></tr>
+<tr><td><b>Terminal</b></td><td>Real local shell rooted in your project folder (defaults to PowerShell on Windows).</td></tr>
+<tr><td><b>Jupyter</b></td><td>Managed JupyterLab server with kernel-safe folder switching and per-folder tab persistence.</td></tr>
 <tr><td><b>Canvas</b></td><td>Shared project Excalidraw whiteboard framed independently per beat or across multiple Canvas panes.</td></tr>
 <tr><td><b>Code</b></td><td>Runnable scratch code snippets (<span class="kbadge">Ctrl+Enter</span>) rooted in the project folder.</td></tr>
 <tr><td><b>Notes &amp; Slides</b></td><td>Scratch Markdown notes pane and scratch Markdown slide deck (split on <code>---</code>).</td></tr>
@@ -170,25 +157,15 @@ npm run desktop           # builds the client and launches the Electron app</cod
 </ul>
 
 <h2 id="models-encrypted-keys-local-security">Models, Encrypted Keys &amp; Local Security</h2>
-<p>Configure providers in <b>Settings &rarr; Models and keys</b>—no manual config files required. Any <b>Anthropic-compatible</b> (<code>/v1/messages</code>) or <b>OpenAI-compatible</b> (<code>/chat/completions</code>) endpoint works: Anthropic, OpenAI, OpenRouter, DeepSeek, Groq, Together, Google Gemini, xAI, keyless local <b>Ollama</b> / <b>LM Studio</b>, or a custom base URL.</p>
+<p>Configure providers directly in <b>Settings &rarr; Models and keys</b>—no config files to hand-edit. Any <b>Anthropic-compatible</b> (<code>/v1/messages</code>) or <b>OpenAI-compatible</b> (<code>/chat/completions</code>) endpoint works: Anthropic, OpenAI, OpenRouter, DeepSeek, Groq, Together, Google Gemini, xAI, keyless local <b>Ollama</b> / <b>LM Studio</b>, or a custom base URL.</p>
 
 <div class="tbl"><table>
-<thead><tr><th>Security Control</th><th>Behavior</th></tr></thead>
+<thead><tr><th>Security Control</th><th>How it protects you</th></tr></thead>
 <tbody>
-<tr><td><b>Loopback-only server</b></td><td>Binds strictly to <code>127.0.0.1</code> (default port <code>4700</code>) and rejects non-loopback connections so the Terminal, Files, and Code panes are never exposed on your LAN/WiFi.</td></tr>
-<tr><td><b>DPAPI-encrypted keys</b></td><td>Desktop app seals provider and Tavily API keys using Electron <code>safeStorage</code> (Windows DPAPI bound to your OS account) in <code>~/.content-studio/credentials.json</code> and <code>search.json</code>.</td></tr>
-<tr><td><b>Write-only UI &amp; scrubbing</b></td><td>The UI only ever receives <code>hasKey</code> and the last 4 characters—keys cannot leak in recordings or screenshots—and keys echoed in provider errors are scrubbed automatically.</td></tr>
-<tr><td><b>Data separation</b></td><td>Project content lives in your chosen folder; app index, page cache, credentials, and browser profile live in <code>~/.content-studio/</code>; nothing is ever written inside the source repository.</td></tr>
-</tbody></table></div>
-
-<h3>Optional <code>.env</code> overrides</h3>
-<div class="tbl"><table>
-<thead><tr><th>Variable</th><th>Default</th><th>Meaning</th></tr></thead>
-<tbody>
-<tr><td><code>API_PORT</code></td><td><code>4700</code></td><td>Local Express API and proxy port.</td></tr>
-<tr><td><code>HOST</code></td><td><code>127.0.0.1</code></td><td>Server bind address (changing exposes shell/code tools to your network).</td></tr>
-<tr><td><code>JUPYTER_PORT</code></td><td><code>8890</code></td><td>Preferred loopback port for managed JupyterLab.</td></tr>
-<tr><td><code>RS_SHELL</code></td><td><code>powershell.exe</code></td><td>Shell used by the Terminal pane on Windows.</td></tr>
+<tr><td><b>Loopback-only server</b></td><td>Binds strictly to <code>127.0.0.1</code> and rejects non-loopback connections so the Terminal, Files, and Code panes are never reachable from your network or WiFi.</td></tr>
+<tr><td><b>OS-encrypted keys</b></td><td>Seals provider and Tavily API keys with Windows DPAPI (via Electron <code>safeStorage</code>) in <code>~/.content-studio/credentials.json</code> and <code>search.json</code>, bound to your Windows account.</td></tr>
+<tr><td><b>Write-only UI &amp; scrubbing</b></td><td>The UI only ever shows whether a key is set and its last 4 characters—keys cannot leak in recordings or screenshots—and keys echoed in provider errors are scrubbed automatically.</td></tr>
+<tr><td><b>Local-first storage</b></td><td>Project content lives in your chosen folder; app settings, page cache, credentials, and browser sign-ins live in <code>~/.content-studio/</code>.</td></tr>
 </tbody></table></div>
 
 <h2 id="keyboard-shortcuts-reference">Keyboard Shortcuts Reference</h2>
@@ -201,7 +178,7 @@ npm run desktop           # builds the client and launches the Electron app</cod
 <div class="cmd-card"><b><span class="kbadge">Ctrl+Enter</span> &amp; <span class="kbadge">Ctrl+Shift+F12</span></b><p><span class="kbadge">Ctrl+Enter</span> runs the Code snippet pane. <span class="kbadge">Ctrl+Shift+F12</span> returns from a captured Windows app back to Studio.</p></div>
 </div>
 
-<div class="endcard"><h3>Get started with Content Studio</h3><p>Download the latest Windows installer from GitHub Releases or run directly from source with <code>npm run desktop</code>.</p>
+<div class="endcard"><h3>Start using Content Studio</h3><p>Download the latest Windows installer from GitHub Releases, or clone the public repository and launch with <code>npm run desktop</code>.</p>
 <div class="actions"><a class="btn primary" href="https://github.com/gotherohit/content-studio/releases" target="_blank" rel="noopener">Download v0.42.0 Installer</a>
 <a class="btn" href="https://github.com/gotherohit/content-studio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>View on GitHub</a>
 <a class="btn" href="../#tools">&larr; All Tools</a></div></div>
