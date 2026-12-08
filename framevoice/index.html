@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FrameVoice Documentation (v1.0.0) · Local-First Video Review PWA by MORE</title>
+<meta name="description" content="Complete technical documentation for FrameVoice by MORE: zero-upload local video review PWA, Quick Pin, Flag &amp; Speak, canvas callout annotations, Browser Live vs PIN-locked Cloudflare Whisper AI, multi-video IndexedDB sessions, contact sheets, and NLE markers.csv export.">
+<link rel="canonical" href="https://gotherohit.github.io/AIML/framevoice/">
+<meta property="og:type" content="article"><meta property="og:title" content="FrameVoice Documentation (v1.0.0) · Local-First Video Review PWA by MORE">
+<meta property="og:description" content="Complete technical documentation for FrameVoice by MORE: zero-upload local video review PWA, Quick Pin, Flag &amp; Speak, canvas callout annotations, Browser Live vs PIN-locked Cloudflare Whisper AI, multi-video IndexedDB sessions, contact sheets, and NLE markers.csv export."><meta property="og:url" content="https://gotherohit.github.io/AIML/framevoice/">
+<meta property="og:image" content="https://gotherohit.github.io/AIML/images/covers/rope.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%2335d6c0'/%3E%3Cstop offset='1' stop-color='%23ff6a2b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css"><style>
+:root{--accent:#38bdf8;--accent2:#f26522}
+.tool-hero-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 8px}
+.tool-cmd{display:inline-flex;align-items:center;gap:10px;background:#101217;border:1px solid var(--line2);border-radius:10px;padding:9px 14px;font:500 14px var(--mono);color:#f8fafc}
+.tool-cmd .p{color:#f26522;user-select:none}
+.more-split{height:3px;width:120px;border-radius:2px;background:linear-gradient(90deg,#f26522 0 50%,#38bdf8 50% 100%);margin:14px 0 18px}
+.prose .cmd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+@media (max-width:680px){.prose .cmd-grid{grid-template-columns:1fr}}
+.prose .cmd-card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.prose .cmd-card b{display:block;font-size:15px;margin-bottom:4px;color:var(--fg)}
+.prose .cmd-card p{margin:0;font-size:14.5px;color:var(--fg2);line-height:1.5}
+.prose .kbadge{display:inline-block;font:600 11.5px var(--mono);padding:2px 7px;border-radius:5px;border:1px solid var(--line2);background:#101217;color:var(--fg)}
+.prose .yes{color:#3fb37f;font-weight:600}
+.prose .no{color:var(--dim)}
+</style>
+</head><body>
+<header class="topbar"><div class="in">
+<a class="brand" href="../"><span class="mark">RK</span><span class="name">Rohit Kumar Singh</span></a>
+<div class="search" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.8 4.8-1.4 1.4-4.8-4.8A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg>
+<input id="q" type="search" placeholder="Search explainers" aria-label="Search the explainers" autocomplete="off" data-root="../"><kbd>/</kbd>
+<div class="results" id="qres" role="listbox" hidden></div></div>
+<nav><a class="txt" href="../#series">Series</a><a class="txt" href="../#explainers">Explainers</a><div class="nav-drop"><button type="button" class="txt nav-drop-btn" aria-haspopup="true" aria-expanded="false">Tools <span class="chev" aria-hidden="true">▾</span></button><div class="nav-menu" role="menu"><a role="menuitem" href="../astra/"><b>Astra <span class="more-pill">by MORE</span></b><span>Agentic terminal harness (CLI)</span></a><a role="menuitem" href="../framevoice/"><b>FrameVoice <span class="more-pill">by MORE</span></b><span>Local-first video review PWA</span></a><a role="menuitem" href="../content-studio/"><b>Content Studio</b><span>Local video research &amp; recording app</span></a><div class="nav-sep"></div><a role="menuitem" class="nav-all" href="../#tools">All Tools Overview &rarr;</a></div></div><a class="txt" href="../#projects">Projects</a><a class="txt" href="../#about">About</a>
+<a class="icon" data-channel target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+<a class="icon" href="https://www.linkedin.com/in/rohit-kumar-singh-621818a9/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.1 2.1 2.1 0 0 1 0 4.1zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a>
+<a class="icon" href="https://github.com/gotherohit/AIML" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a></nav>
+</div></header>
+<div class="article-head">
+<div class="crumbs"><a href="../#tools">Tools</a> / FrameVoice</div>
+<h1>FrameVoice Documentation</h1>
+<p class="dek">Complete reference for <b>FrameVoice</b> — a zero-upload, local-first video review PWA with voice notes, zoomable frame annotations, contact sheets, and NLE marker exports, built by MORE.</p>
+<div class="more-split"></div>
+<div class="tags" style="margin-bottom:16px"><span class="tag">v1.0.0</span><span class="tag">by MORE</span><span class="tag">Local PWA</span><span class="tag">Video Review</span><span class="tag">Whisper AI</span></div>
+<div class="tool-hero-bar">
+<span class="tool-cmd"><span class="p">&bull;</span> Private MORE repo &middot; Local-first PWA</span>
+<a class="btn" href="../#tools">&larr; All Tools</a>
+</div>
+<div class="byline"><span class="kind docs">Docs</span><span>Version <b>v1.0.0</b></span><span>Zero runtime dependencies</span><span>6 min read</span></div>
+</div>
+<div class="layout">
+<details class="toc"><summary>Contents</summary><ol><li><a href="#zero-upload-architecture-offline-pwa">Zero-Upload Architecture &amp; Offline PWA</a></li><li><a href="#video-playback-safe-zones-android-recovery">Video Playback, Safe-Zones &amp; Android Recovery</a></li><li><a href="#flagging-canvas-annotation-time-spans">Flagging, Canvas Annotation &amp; Time Spans</a></li><li><a href="#voice-engines-browser-live-vs-pin-locked-whisper">Voice Engines: Browser Live vs. PIN-Locked Whisper AI</a></li><li><a href="#multi-video-sessions-indexeddb">Multi-Video Sessions (IndexedDB)</a></li><li><a href="#exports-contact-sheets-nle-markers">Exports, Contact Sheets &amp; NLE Markers</a></li><li><a href="#self-hosting-cloudflare-pages-deployment">Self-Hosting &amp; Cloudflare Pages Deployment</a></li><li><a href="#desktop-keyboard-shortcuts">Desktop Keyboard Shortcuts</a></li></ol></details>
+<article class="prose">
+<div class="box key"><b>At a glance</b>
+FrameVoice is a local-first video review Progressive Web App (PWA) built by MORE with zero runtime dependencies.
+Open any local video file directly in your browser (MP4, MOV, WebM, M4V, MKV) without uploading a byte, flag exact frames with voice dictation or PIN-locked Cloudflare Workers AI Whisper, annotate on a zoomable HTML5 canvas with numbered callout stamps (<code>① ② ③</code>), organize multi-video review notebooks in IndexedDB, and export a single client-side ZIP bundle containing <code>feedback.md</code>, <code>feedback.json</code>, <code>markers.csv</code> (for DaVinci Resolve / Premiere Pro), <code>overview_sheet.png</code>, and full-resolution annotated PNG frames.</div>
+
+<h2 id="zero-upload-architecture-offline-pwa">Zero-Upload Architecture &amp; Offline PWA</h2>
+<p>Reviewing multi-gigabyte edits normally forces slow uploads or third-party cloud tools. FrameVoice keeps video playback, frame capture, canvas markup, session storage, and ZIP packaging strictly on your device:</p>
+<ul>
+<li><b>Local blob playback:</b> Videos load through <code>URL.createObjectURL(file)</code>. Zero video bytes or captured frames ever leave your device—the app has no media upload server.</li>
+<li><b>Offline-first app shell:</b> A Service Worker (<code>sw.js</code>) pre-caches all HTML, CSS, JavaScript, and icons (network-first when online, instant cache fallback offline) while bypassing byte-range media requests and <code>/api/*</code> routes.</li>
+<li><b>Installable on Windows &amp; Android:</b> Ships with a standalone <code>manifest.json</code>, dark/light theme toggle, and subtle haptic feedback on mobile devices.</li>
+<li><b>Zero runtime dependencies:</b> Built in vanilla ES modules with a built-in client-side ZIP builder (<code>zip.js</code>), IndexedDB storage layer (<code>storage.js</code>), and HTML5 Canvas annotator (<code>annotator.js</code>).</li>
+</ul>
+
+<h2 id="video-playback-safe-zones-android-recovery">Video Playback, Safe-Zones &amp; Android Recovery</h2>
+<p>Drag and drop a video onto the stage or open one from the file picker (MP4, MOV, WebM, M4V, MKV). FrameVoice reads resolution and file size into the file info bar (tap to expand long filenames or rename the export label) and displays duration on the timeline transport.</p>
+
+<div class="tbl"><table>
+<thead><tr><th>Feature</th><th>How it works</th></tr></thead>
+<tbody>
+<tr><td><b>Precision transport</b></td><td>Play/pause, <code>&minus;1s</code> / <code>+1s</code> seek, frame-by-frame stepping (<code>&minus;1f</code> / <code>+1f</code> at 1/30s), playback speed selector (<code>0.5&times;</code> to <code>2&times;</code>), and timeline scrubbing with clickable note pins and range bars.</td></tr>
+<tr><td><b>Double-tap seeking</b></td><td>Double-tap the left or right side of the video stage to jump <code>&minus;5s</code> or <code>+5s</code> with visual ripple feedback; single-tap pauses or resumes.</td></tr>
+<tr><td><b>Safe-Zone Guides</b></td><td>Toggle <b>Guides</b> in the file bar to overlay YouTube Shorts UI keep-out zones on portrait (9:16) videos or title-safe margins on landscape (16:9) videos.</td></tr>
+<tr><td><b>Stall watchdog &amp; Wake Lock</b></td><td>Holds a Screen Wake Lock while playing and runs a playback watchdog that detects stalled mobile frames and nudges recovery automatically (up to 4 attempts) before warning you.</td></tr>
+<tr><td><b>Android GPU-safe capture</b></td><td><code>captureVideoFrameSafe()</code> captures the frame <em>before</em> pausing/covering the video element, prefers <code>createImageBitmap</code>, caps capture at 1920px longest edge to avoid mobile GPU OOM on 4K files, and detects blank/black frames with an automatic compositor-flush and seek-nudge retry.</td></tr>
+</tbody></table></div>
+
+<h2 id="flagging-canvas-annotation-time-spans">Flagging, Canvas Annotation &amp; Time Spans</h2>
+<p>FrameVoice supports two review cadences so you never lose your flow while watching an edit:</p>
+<ul>
+<li><b>Quick Pin (<span class="kbadge">P</span>):</b> Captures the current frame and drops a pending pin on the timeline <em>without pausing playback</em>. Tap the pin or its card later to open the annotator and dictate your note.</li>
+<li><b>Flag &amp; Speak (<span class="kbadge">Space</span> or <span class="kbadge">V</span>):</b> Captures the frame, pauses playback, and opens the Capture &amp; Annotate modal with the microphone active immediately.</li>
+</ul>
+
+<h3>Inside the Capture &amp; Annotate modal</h3>
+<div class="tbl"><table>
+<thead><tr><th>Control</th><th>Capabilities</th></tr></thead>
+<tbody>
+<tr><td><b>Frame nudge</b></td><td>Fine-tune the exact frame inside the modal by <code>&minus;0.5s</code>, <code>&minus;1f</code>, <code>+1f</code>, or <code>+0.5s</code> while preserving any strokes you already drew.</td></tr>
+<tr><td><b>Zoom &amp; pan</b></td><td>Zoom from <code>1&times;</code> up to <code>4&times;</code> using 2-finger pinch-zoom on mobile, <code>Ctrl+Wheel</code> on desktop, or the <code>&minus;</code> / <code>1&times;</code> / <code>+</code> controls. Exports stay at full captured resolution.</td></tr>
+<tr><td><b>Drawing tools</b></td><td>5 tools: <b>Pen</b> (freehand), <b>Numbered Callout Stamp</b> (<code>① ② ③ …</code> auto-incrementing badges), <b>Circle</b>, <b>Arrow</b>, and <b>Box</b>, plus <b>Undo</b> and <b>Clear</b>.</td></tr>
+<tr><td><b>Colors</b></td><td>3 high-contrast colors with drop shadow for legibility on any footage: Red (<code>#ff3b30</code>), Yellow (<code>#facc15</code>), and Cyan (<code>#22d3ee</code>).</td></tr>
+<tr><td><b>Category tags</b></td><td>Classify each issue as <b>Visual</b>, <b>Text</b>, <b>Pacing</b>, <b>Audio</b>, or <b>Other</b>.</td></tr>
+<tr><td><b>Time spans</b></td><td>Flag either a <b>Single</b> moment or a range (<b>+2s</b>, <b>+5s</b>, <b>+10s</b>). Ranges render as highlight bars on the timeline and export as <code>start&ndash;end</code> timestamps and marker durations.</td></tr>
+</tbody></table></div>
+<p>Save with <b>Save</b> (stays paused) or <b>Save &amp; Resume</b> (<span class="kbadge">Ctrl+Enter</span>) to jump straight back into playback. Each saved note in the sidebar can be toggled between open and <b>Fixed</b> (<code>☑ Fixed</code>), edited later, or deleted.</p>
+
+<h2 id="voice-engines-browser-live-vs-pin-locked-whisper">Voice Engines: Browser Live vs. PIN-Locked Whisper AI</h2>
+<p>Switch voice engines directly inside the Capture modal:</p>
+<div class="tbl"><table>
+<thead><tr><th>Engine</th><th>How it runs</th><th>Cost &amp; Privacy</th></tr></thead>
+<tbody>
+<tr><td><b>Browser Live</b> (default)</td><td>Uses the browser's Web Speech API (best in Chrome/Edge) with live streaming text. Language selector supports <code>EN (IN)</code>, <code>EN (US)</code>, <code>EN (UK)</code>, and <code>Hindi</code>.</td><td>Free with no FrameVoice backend (Chrome/Edge speech recognition uses the browser's online service; manual typing works fully offline).</td></tr>
+<tr><td><b>Whisper AI</b> (optional)</td><td>Records via <code>MediaRecorder</code> with a live Web Audio waveform visualizer, then POSTs the audio clip (10 MB cap) to <code>/api/transcribe</code> running Cloudflare Workers AI (<code>@cf/openai/whisper-large-v3-turbo</code>).</td><td>PIN-gated via constant-time check against your <code>WHISPER_PIN</code> secret. PIN and glossary stay only in device <code>localStorage</code>.</td></tr>
+</tbody></table></div>
+
+<h3>Custom technical glossary (Whisper AI)</h3>
+<p>Open the Whisper settings drawer (the <b>PIN / Terms</b> button next to the engine toggle) to enter your PIN and an optional comma-separated technical glossary (for example: <code>HyperFrames, RoPE, KV cache, BPE, GGUF</code>). FrameVoice sends the glossary in the <code>X-FrameVoice-Glossary</code> header, which the Cloudflare Function passes to Whisper as <code>initial_prompt</code> to improve recognition of domain-specific terminology. Clicking <b>Unlock</b> checks <code>GET /api/transcribe</code> to verify your Workers AI binding and PIN without spending inference quota.</p>
+
+<h2 id="multi-video-sessions-indexeddb">Multi-Video Sessions (IndexedDB)</h2>
+<p>Every video gets its own persistent notebook in IndexedDB (<code>framevoice-db</code>, schema v2, with automatic migration for v1 notes). Sessions are matched automatically by filename and file size when you reopen the same video later.</p>
+<ul>
+<li>Open the <b>Sessions</b> drawer from the header to see all saved video reviews with note counts and relative timestamps, switch between notebooks, or delete old sessions.</li>
+<li>Notes and annotated frames remain inspectable and exportable even when the original video file is not currently loaded in the player.</li>
+</ul>
+
+<h2 id="exports-contact-sheets-nle-markers">Exports, Contact Sheets &amp; NLE Markers</h2>
+<p>FrameVoice builds every export client-side—ideal for handing structured visual feedback to an editor, a collaborator, or a multimodal AI coding/video agent:</p>
+
+<div class="tbl"><table>
+<thead><tr><th>Export Action</th><th>Output &amp; Purpose</th></tr></thead>
+<tbody>
+<tr><td><b>Export ZIP</b> (<code>&lt;video&gt;-feedback.zip</code>)</td><td>Complete bundle containing <code>feedback.md</code>, <code>feedback.json</code>, <code>markers.csv</code>, <code>overview_sheet.png</code>, and all individual <code>frames/frame_01_&lt;time&gt;.png</code> files.</td></tr>
+<tr><td><b>Contact Sheet</b> (<b>Sheet</b> button)</td><td>Generates <code>overview_sheet.png</code>—a high-res numbered grid (up to 3 columns for portrait, 2 for landscape) with timestamp pills and captions—and copies it straight to your clipboard (or downloads fallback).</td></tr>
+<tr><td><b>Copy Img</b> (per note)</td><td>Shown on browsers supporting clipboard image writes (<code>ClipboardItem</code>); copies a single annotated PNG frame directly to the clipboard for pasting into an AI chat or issue tracker.</td></tr>
+<tr><td><b>Copy MD</b></td><td>Copies the formatted <code>feedback.md</code> prompt directly to your clipboard.</td></tr>
+<tr><td><b>Share</b> (Web Share API)</td><td>Shown on devices supporting file sharing (such as Android) to send the generated feedback ZIP directly to other apps.</td></tr>
+</tbody></table></div>
+
+<h3>NLE marker import (<code>markers.csv</code>)</h3>
+<p>Every ZIP includes a 30 fps SMPTE timecode CSV (<code>Timecode,Duration,Color,Name,Comment</code>) designed for DaVinci Resolve (<b>Edit Index &rarr; Import Markers</b>) and Premiere Pro CSV marker workflows. Marker colors map automatically: <code>Green</code> for fixed notes, <code>Cyan</code> for Audio, <code>Yellow</code> for Pacing, and <code>Red</code> for other open issues.</p>
+
+<h2 id="self-hosting-cloudflare-pages-deployment">Self-Hosting &amp; Cloudflare Pages Deployment</h2>
+<div class="box"><b>Repository access note</b>
+FrameVoice (<code>v1.0.0</code>) is currently maintained in a private MORE repository. The commands below apply when running or deploying from a local checkout with repository access; if the source or a hosted demo is opened publicly, links will be listed here.</div>
+
+<h3>Local development (zero dependencies)</h3>
+<p>From a repository checkout, requires Node.js only (no <code>npm install</code> needed):</p>
+<pre><code>npm start
+# Serves ./public locally at http://localhost:4173 (override port via PORT)</code></pre>
+<p>Local mode runs the full PWA and Browser Live dictation immediately. The <code>/api/transcribe</code> Whisper endpoint is active only when deployed on Cloudflare Pages (or emulated with Wrangler).</p>
+
+<h3>Cloudflare Pages deployment (for HTTPS + Android install + Whisper AI)</h3>
+<p>Android Chrome requires HTTPS for microphone permissions and PWA installation. Deploy a repository checkout directly on Cloudflare Pages:</p>
+<ol>
+<li>Connect the repository in <b>Cloudflare Dashboard &rarr; Workers &amp; Pages &rarr; Create &rarr; Pages</b>.</li>
+<li>Set <b>Build command</b> to blank and <b>Build output directory</b> to <code>public</code>. Cloudflare automatically compiles <code>functions/api/transcribe.js</code> as a Pages Function at <code>/api/transcribe</code>.</li>
+<li><em>Optional (to unlock Whisper AI):</em> in <b>Settings &rarr; Bindings</b>, add a <b>Workers AI</b> binding named <code>AI</code>; in <b>Settings &rarr; Variables and Secrets</b>, add an encrypted secret named <code>WHISPER_PIN</code>; then redeploy.</li>
+</ol>
+
+<h2 id="desktop-keyboard-shortcuts">Desktop Keyboard Shortcuts</h2>
+<div class="cmd-grid">
+<div class="cmd-card"><b><span class="kbadge">Space</span> / <span class="kbadge">V</span> &nbsp;Flag &amp; Speak</b><p>Captures the current frame, pauses playback, and opens the annotation modal with voice dictation started.</p></div>
+<div class="cmd-card"><b><span class="kbadge">P</span> &nbsp;Quick Pin</b><p>Captures the current frame and drops a pin on the timeline without interrupting playback.</p></div>
+<div class="cmd-card"><b><span class="kbadge">K</span> &nbsp;Play / Pause</b><p>Toggles video playback cleanly without opening the capture modal.</p></div>
+<div class="cmd-card"><b><span class="kbadge">←</span> / <span class="kbadge">→</span> &amp; <span class="kbadge">,</span> / <span class="kbadge">.</span></b><p><span class="kbadge">←</span>/<span class="kbadge">→</span> seeks <code>&minus;1s</code>/<code>+1s</code> (<span class="kbadge">Shift</span> for <code>&plusmn;1f</code>). <span class="kbadge">,</span>/<span class="kbadge">.</span> pauses and steps <code>&minus;1f</code>/<code>+1f</code> (1/30s).</p></div>
+<div class="cmd-card"><b><span class="kbadge">Ctrl+Enter</span> &nbsp;Save &amp; Resume</b><p>Inside the Capture modal, saves the annotated frame and transcript and resumes playback.</p></div>
+<div class="cmd-card"><b><span class="kbadge">Esc</span> &nbsp;Close Modal / Drawer</b><p>Closes the Capture modal (discarding unsaved changes) or dismisses the Sessions drawer.</p></div>
+</div>
+
+<div class="endcard"><h3>Explore more tools</h3><p>FrameVoice pairs naturally with <b>Content Studio</b> for research and recording and <b>Astra</b> for terminal coding workflows.</p>
+<div class="actions"><a class="btn primary" href="../#tools">Browse All Tools &rarr;</a>
+<a class="btn" href="../astra/">Astra Docs</a>
+<a class="btn" href="../content-studio/">Content Studio Docs</a></div></div>
+</article>
+</div>
+<footer class="site"><div class="in"><span>© 2026 Rohit Kumar Singh</span>
+<span><a href="https://www.linkedin.com/in/rohit-kumar-singh-621818a9/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/gotherohit/AIML" target="_blank" rel="noopener">GitHub</a> · <a href="mailto:rohitkrsingh2000@gmail.com">Email</a></span>
+<p class="ai-note"><b>About AI assistance:</b> the articles and code on this site are developed with the help of AI tools. Explanations are refined through in-depth conversations with AI, and code is written with AI assistance. Experiments are run for real, results come from that code, and claims are checked against the cited sources.</p></div></footer>
+<script src="../assets/site.js"></script>
+</body></html>

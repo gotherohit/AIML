@@ -212,3 +212,24 @@ if (toc) {
     if (e.key === "/" && document.activeElement !== q && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); }
   });
 })();
+
+// Topbar Tools dropdown: accessible click/Escape/outside-click toggle (coordinates cleanly with hover).
+(() => {
+  const drop = document.querySelector(".nav-drop");
+  if (!drop) return;
+  const btn = drop.querySelector(".nav-drop-btn");
+  const setOpen = (on, suppressHover = false) => {
+    drop.classList.toggle("open", on);
+    drop.classList.toggle("closed", !on && suppressHover);
+    if (btn) btn.setAttribute("aria-expanded", String(on));
+    if (!on && drop.contains(document.activeElement)) document.activeElement.blur();
+  };
+  if (btn) btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const isVisiblyOpen = drop.classList.contains("open") || (!drop.classList.contains("closed") && drop.matches(":hover"));
+    setOpen(!isVisiblyOpen, isVisiblyOpen);
+  });
+  drop.addEventListener("mouseleave", () => { drop.classList.remove("closed"); });
+  document.addEventListener("click", (e) => { if (!drop.contains(e.target)) setOpen(false, false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false, true); });
+})();

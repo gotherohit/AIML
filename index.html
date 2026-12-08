@@ -16,7 +16,7 @@
 <div class="search" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.8 4.8-1.4 1.4-4.8-4.8A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg>
 <input id="q" type="search" placeholder="Search explainers" aria-label="Search the explainers" autocomplete="off" data-root=""><kbd>/</kbd>
 <div class="results" id="qres" role="listbox" hidden></div></div>
-<nav><a class="txt" href="#series">Series</a><a class="txt" href="#explainers">Explainers</a><a class="txt" href="#astra">Astra</a><a class="txt" href="#projects">Projects</a><a class="txt" href="#about">About</a>
+<nav><a class="txt" href="#series">Series</a><a class="txt" href="#explainers">Explainers</a><div class="nav-drop"><button type="button" class="txt nav-drop-btn" aria-haspopup="true" aria-expanded="false">Tools <span class="chev" aria-hidden="true">▾</span></button><div class="nav-menu" role="menu"><a role="menuitem" href="astra/"><b>Astra <span class="more-pill">by MORE</span></b><span>Agentic terminal harness (CLI)</span></a><a role="menuitem" href="framevoice/"><b>FrameVoice <span class="more-pill">by MORE</span></b><span>Local-first video review PWA</span></a><a role="menuitem" href="content-studio/"><b>Content Studio</b><span>Local video research &amp; recording app</span></a><div class="nav-sep"></div><a role="menuitem" class="nav-all" href="#tools">All Tools Overview &rarr;</a></div></div><a class="txt" href="#projects">Projects</a><a class="txt" href="#about">About</a>
 <a class="icon" data-channel target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
 <a class="icon" href="https://www.linkedin.com/in/rohit-kumar-singh-621818a9/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.1 2.1 2.1 0 0 1 0 4.1zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a>
 <a class="icon" href="https://github.com/gotherohit/AIML" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a></nav>
@@ -92,27 +92,40 @@
 </div>
 </section>
 
-<section class="section" id="astra">
-<div class="section-head"><div><div class="eyebrow">Open-Source Tool</div><h2>Astra &mdash; Agentic Terminal Harness</h2></div>
-<p>A multi-provider terminal coding and research agent built by MORE, packaged as <code>@gotherohit/astra</code>.</p></div>
-<div class="astra-home">
-<div class="astra-home-main">
-<div class="tags"><span class="kind docs">Docs</span><span class="tag">v0.6.0</span><span class="tag">9 Providers</span><span class="tag">MCP</span><span class="tag">Skills</span></div>
-<h3>Run one terminal harness across OpenAI, Anthropic, Gemini, DeepSeek, Ollama &amp; more.</h3>
-<p>Includes 9 built-in tools behind a strict permission gate, custom model IDs without waiting for registry updates, local stdio &amp; HTTP/HTTPS MCP connectors, <code>SKILL.md</code> skills, per-folder session resume, <code>/compact</code>, <code>/undo</code> checkpoints, <code>@file</code> mentions, and pipeable <code>astra -p</code> headless mode.</p>
-<div class="astra-home-cmd"><span>$</span> npm install -g @gotherohit/astra &amp;&amp; astra</div>
+<section class="section" id="tools">
+<div class="section-head"><div><div class="eyebrow">Tools</div><h2>Software &amp; Documentation</h2></div>
+<p>Local-first tools built for agentic engineering, video review, and technical content production.</p></div>
+<div class="tools-grid">
+<div class="tool-card more-brand" id="astra">
+<div class="tags"><span class="kind docs">Docs</span><span class="tag">v0.6.0</span><span class="tag">CLI Harness</span></div>
+<h3>Astra <span class="by-more">by MORE</span></h3>
+<p>Multi-provider agentic terminal harness (<code>@gotherohit/astra</code>) across 9 LLM providers with 9 permission-gated tools, stdio &amp; HTTP/HTTPS MCP connectors, <code>SKILL.md</code> skills, per-folder sessions, <code>/compact</code>, <code>/undo</code>, and <code>astra -p</code> headless mode.</p>
+<div class="tool-cmd-box"><span>$</span>npm install -g @gotherohit/astra</div>
 <div class="actions">
-<a class="btn primary" href="astra/">Read Astra Documentation &rarr;</a>
+<a class="btn primary" href="astra/">Read Docs &rarr;</a>
 <a class="btn" href="https://github.com/gotherohit/astra" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub</a>
 <a class="btn" href="https://www.npmjs.com/package/@gotherohit/astra" target="_blank" rel="noopener">npm</a>
 </div>
 </div>
-<div class="astra-home-links">
-<a href="astra/#installation-updating"><b>Install &amp; Update</b><span>npm global install, CLI flags, <code>astra update</code></span></a>
-<a href="astra/#providers-models-custom-model-ids"><b>Providers &amp; Custom Models</b><span>9 providers, <code>/config</code>, <code>/model</code>, <code>/effort</code></span></a>
-<a href="astra/#mcp-servers-connectors-local-stdio-http-https"><b>MCP &amp; Connectors</b><span>Local stdio + Streamable HTTP/HTTPS &amp; SSE</span></a>
-<a href="astra/#agent-skills-skill-md"><b>Agent Skills</b><span><code>SKILL.md</code> discovery, <code>/skills</code>, live <code>/</code> menu</span></a>
-<a href="astra/#sessions-prompt-history-compaction"><b>Sessions &amp; Compaction</b><span>Per-folder <code>/resume</code>, prompt history, <code>/compact</code></span></a>
+<div class="tool-card more-brand" id="framevoice">
+<div class="tags"><span class="kind docs">Docs</span><span class="tag">v1.0.0</span><span class="tag">Local PWA</span></div>
+<h3>FrameVoice <span class="by-more">by MORE</span></h3>
+<p>Zero-upload video review PWA for Windows &amp; Android. Flag exact frames with Quick Pin or voice notes (Browser Live or PIN-locked Cloudflare Whisper AI), draw numbered callouts (<code>① ② ③</code>), and export ZIP bundles with contact sheets &amp; NLE <code>markers.csv</code>.</p>
+<div class="tool-cmd-box"><span>&bull;</span>Private MORE repo &middot; Local-first PWA</div>
+<div class="actions">
+<a class="btn primary" href="framevoice/">Read Docs &rarr;</a>
+</div>
+</div>
+<div class="tool-card" id="content-studio">
+<div class="tags"><span class="kind docs">Docs</span><span class="tag">v0.42.0</span><span class="tag">Windows App</span></div>
+<h3>Content Studio</h3>
+<p>Single-screen local Electron workspace for building a video from research: folder-based projects, live sources &amp; source map, beat-based recording with an off-camera Presenter window, RNNoise audio cleaning, Vajra AI research agent, and 16:9 / 9:16 4K MP4 export.</p>
+<div class="tool-cmd-box"><span>&darr;</span>ContentStudio-Setup-0.42.0.exe</div>
+<div class="actions">
+<a class="btn primary" href="content-studio/">Read Docs &rarr;</a>
+<a class="btn" href="https://github.com/gotherohit/content-studio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub</a>
+<a class="btn" href="https://github.com/gotherohit/content-studio/releases" target="_blank" rel="noopener">Releases</a>
+</div>
 </div>
 </div>
 </section>
