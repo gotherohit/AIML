@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P vs NP: the million-dollar question behind your encryption</title>
+<meta name="description" content="A short read on P vs NP without heavy math: easy to check vs easy to find, what P and NP mean, why encryption needs P ≠ NP, and why even a proof of P ≠ NP wouldn&#x27;t prove RSA safe.">
+<link rel="canonical" href="https://gotherohit.github.io/AIML/explainers/p-vs-np/">
+<meta property="og:type" content="article"><meta property="og:title" content="P vs NP: the million-dollar question behind your encryption">
+<meta property="og:description" content="A short read on P vs NP without heavy math: easy to check vs easy to find, what P and NP mean, why encryption needs P ≠ NP, and why even a proof of P ≠ NP wouldn&#x27;t prove RSA safe."><meta property="og:url" content="https://gotherohit.github.io/AIML/explainers/p-vs-np/">
+<meta property="og:image" content="https://gotherohit.github.io/AIML/images/covers/pnp.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%2335d6c0'/%3E%3Cstop offset='1' stop-color='%23ff6a2b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css"><style>:root{--accent:#f472b6;--accent2:#4cc9f0}
+.prose figure.sq{max-width:520px;margin-left:auto;margin-right:auto}
+.prose figure.sq img{width:100%;height:auto;aspect-ratio:720/693}</style>
+</head><body>
+<header class="topbar"><div class="in">
+<a class="brand" href="../../"><span class="mark">RK</span><span class="name">Rohit Kumar Singh</span></a>
+<div class="search" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.8 4.8-1.4 1.4-4.8-4.8A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg>
+<input id="q" type="search" placeholder="Search explainers" aria-label="Search the explainers" autocomplete="off" data-root="../../"><kbd>/</kbd>
+<div class="results" id="qres" role="listbox" hidden></div></div>
+<nav><a class="txt" href="../../#series">Series</a><a class="txt" href="../../#explainers">Explainers</a><a class="txt" href="../../#astra">Astra</a><a class="txt" href="../../#projects">Projects</a><a class="txt" href="../../#about">About</a>
+<a class="icon" data-channel target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+<a class="icon" href="https://www.linkedin.com/in/rohit-kumar-singh-621818a9/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.1 2.1 2.1 0 0 1 0 4.1zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a>
+<a class="icon" href="https://github.com/gotherohit/AIML" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a></nav>
+</div></header>
+<div class="article-head">
+<div class="crumbs"><a href="../../#explainers">Explainers</a> /</div>
+<h1>P vs NP: the million-dollar question behind your encryption</h1>
+<p class="dek">P vs NP asks one question: if an answer is easy to check, is it also easy to find? Here's the idea with a wedding seating chart, why your encryption is betting on the answer, and the twist most explanations skip.</p>
+<div class="tags" style="margin-bottom:16px"><span class="tag">P vs NP</span><span class="tag">Complexity</span><span class="tag">Encryption</span></div>
+<div class="byline"><span class="kind short">Short read</span><span>By <b>Rohit Kumar Singh</b></span><span>December 2026</span><span>5 min read</span></div>
+</div>
+<div class="videos"><div class="yt vertical" data-video="pnp-short" data-soon data-label="Short" data-title="The $1,000,000 question behind your encryption" data-cover="../../images/covers/pnp-short.jpg"></div></div>
+<div class="layout">
+<details class="toc"><summary>Contents</summary><ol><li><a href="#one-question-worth-a-million-dollars">One question, worth a million dollars</a></li><li><a href="#easy-to-check-hard-to-find-the-wedding">Easy to check, hard to find: the wedding</a></li><li><a href="#p-and-np">P and NP</a></li><li><a href="#what-fast-means">What &quot;fast&quot; means</a></li><li><a href="#the-real-question-is-there-always-a-shortcut">The real question: is there always a shortcut?</a></li><li><a href="#why-your-encryption-cares">Why your encryption cares</a></li><li><a href="#the-twist-no-wouldn-t-save-your-lock-either">The twist: &quot;no&quot; wouldn&#x27;t save your lock either</a></li><li><a href="#and-one-shortcut-already-exists">And one shortcut already exists</a></li></ol></details>
+<article class="prose">
+<div class="box"><b>Short read.</b> This page covers the high-level idea, the same ground as the Short. P vs NP is a big topic; this is the core of it, with every number checked against its source.</div>
+<div class="box key"><b>In one line:</b> P vs NP asks whether every problem whose answer is easy to <i>check</i> is also easy to
+<i>solve</i>. Your encryption needs the answer to be "no", but, surprisingly, a proof of "no" still wouldn't prove your encryption is safe.</div>
+
+<h2 id="one-question-worth-a-million-dollars">One question, worth a million dollars</h2>
+<p>Every time you open your banking app, your phone is relying on a math question nobody has ever answered. It's called
+<b>P versus NP</b>, it was posed in 1971, and it's one of the seven Clay Millennium Prize Problems: a correct answer either way
+is worth <b>$1,000,000</b>. It sounds intimidating, but underneath it is a single question:</p>
+<div class="box"><b>If an answer is easy to check, is it also easy to find?</b></div>
+
+<h2 id="easy-to-check-hard-to-find-the-wedding">Easy to check, hard to find: the wedding</h2>
+<p>Imagine planning a wedding for 300 guests. Some ex-partners can't sit near each other, and some families insist on sitting together.
+Finding a seating plan that keeps everyone happy is a nightmare, because the number of ways to seat 300 people is 300! (300 factorial),
+about 10<sup>614</sup>. There are only about 10<sup>80</sup> atoms in the observable universe. Even if all that matters is who sits at which
+table (30 tables of 10, the tables interchangeable), it's still about 10<sup>385</sup>. Trying them all is out of the question.</p>
+<figure class="sq"><img src="../../images/pnp/seating.jpg" alt="Nine round tables with guests; red dashed lines keep ex-partners apart, green links join families" loading="lazy" width="720" height="693"><figcaption>The rules are simple to state. The plans are impossible to list.</figcaption></figure>
+<p>But if someone hands you a finished plan, you can check it in minutes: walk around the tables and look for a broken rule.
+That gap, <b>easy to check but hard to find</b>, is the whole story.</p>
+<figure class="sq"><img src="../../images/pnp/atoms.jpg" alt="300 factorial is about 10 to the 614, compared with 10 to the 80 atoms in the universe" loading="lazy" width="720" height="693"><figcaption>Bars show the number of digits, so the real gap is far bigger than it looks.</figcaption></figure>
+
+<h2 id="p-and-np">P and NP</h2>
+<p>Computer scientists have names for both sides:</p>
+<ul>
+<li><b>P</b> is the set of problems (strictly, yes/no questions) a computer can <b>solve</b> fast, like sorting a list or finding the quickest route from A to B.</li>
+<li><b>NP</b> is the set of problems where a computer can at least <b>check</b> a proposed answer fast, like the seating chart.</li>
+</ul>
+<p>Every problem in P is also in NP: if you can solve something fast, you can check an answer fast by solving it yourself.
+The seating chart is in NP, but nobody knows a fast way to solve it, so it's drawn outside P below.</p>
+<figure class="sq"><img src="../../images/pnp/venn.jpg" alt="P drawn as a circle inside the bigger NP circle; the seating chart sits in NP outside P" loading="lazy" width="720" height="693"><figcaption>P (solve fast) sits inside NP (check fast). The seating chart is not known to be in P.</figcaption></figure>
+<p>A common myth: NP does <b>not</b> stand for "not polynomial". It stands for <b>nondeterministic polynomial time</b>, which in plain
+English means: <i>hand me the answer, and I'll verify it quickly</i>.</p>
+
+<h2 id="what-fast-means">What "fast" means</h2>
+<p>"Fast" has a precise meaning here: <b>polynomial time</b>. As the problem gets bigger, the work grows like n² or n³, a power of the size.
+Trying every seating is different: each extra guest multiplies the work by the new number of guests (n! becomes (n+1)! = n! × (n+1)), so it explodes.</p>
+<figure class="sq"><img src="../../images/pnp/graph.jpg" alt="A graph with a gentle n squared curve and an n factorial curve shooting off the top" loading="lazy" width="720" height="693"><figcaption>n² grows gently; n! leaves the chart. (The red curve is drawn on a compressed scale; at true scale it's even steeper.)</figcaption></figure>
+<p>One honest caveat: "polynomial" includes things like n<sup>100</sup>, which is fast in theory and hopeless in practice. "Gently" is the
+intuition, not the definition.</p>
+
+<h2 id="the-real-question-is-there-always-a-shortcut">The real question: is there always a shortcut?</h2>
+<p>A huge number of possibilities doesn't by itself make a problem hard. A list of 6 names has 720 possible orders, and a list of 300 has
+as many orders as the wedding has seatings, yet sorting is easy: a clever method puts the list in order without ever looking at the other
+orders. So the real question is whether <b>every</b> puzzle that is easy to check has a shortcut like that. If it does, P and NP are the same
+set: <b>P = NP</b>.</p>
+<figure class="sq"><img src="../../images/pnp/pnp.jpg" alt="The NP circle shrunk onto the P circle, labelled P = NP?" loading="lazy" width="720" height="693"><figcaption>If P = NP, the two circles are one.</figcaption></figure>
+<p>After more than fifty years, nobody has proved it either way. Most computer scientists believe the answer is no (P ≠ NP): finding really is
+harder than checking. That is a belief, not a proof.</p>
+
+<h2 id="why-your-encryption-cares">Why your encryption cares</h2>
+<p>Encryption needs that answer to be "no", because a lock like RSA is built exactly on the gap. Take 3233. If I tell you it's 61 × 53, you can
+check that instantly. If I only give you the number, finding the two primes takes some searching, and a real RSA key isn't four digits long.
+A 2048-bit RSA key is a number <b>617 digits</b> long, and finding its two primes is, as far as anyone knows, hopeless.</p>
+<figure class="sq"><img src="../../images/pnp/rsa.jpg" alt="A real 617-digit RSA modulus, with two question marks for its unknown primes" loading="lazy" width="720" height="693"><figcaption>A real 2048-bit RSA modulus: 617 digits. Multiplying the primes is instant; finding them is the hard part.</figcaption></figure>
+<p>So if someone proved P = NP with a shortcut that is fast <i>in practice</i>, that lock would open. So would the elliptic-curve locks, the new
+post-quantum ones, and even AES, the cipher that scrambles the data itself: recovering a key from what an attacker can see is an
+"easy to check" puzzle for all of them.</p>
+<figure class="sq"><img src="../../images/pnp/locks.jpg" alt="Four padlocks, RSA, elliptic curves, post-quantum and AES, popping open" loading="lazy" width="720" height="693"><figcaption>If P = NP with a practical shortcut: nearly every lock we use opens.</figcaption></figure>
+<p>Two details keep this honest. A proof of P = NP might not come with a usable method, or the method might be impractically slow, in which case
+nothing changes in practice. And a few schemes, like the one-time pad, don't rely on hardness at all. The upside would be enormous too: the same
+shortcut would speed up drug design, logistics such as delivery planning, and even finding mathematical proofs.</p>
+
+<h2 id="the-twist-no-wouldn-t-save-your-lock-either">The twist: "no" wouldn't save your lock either</h2>
+<p>Here is the part most explanations skip. Even a proof that P ≠ NP would <b>not</b> prove your lock is safe, for two reasons.</p>
+<ol>
+<li>NP has a ring of <b>hardest</b> problems, called <b>NP-complete</b> (general versions of the seating-chart puzzle are among them). P ≠ NP means those can't be solved fast.
+But the puzzles behind RSA and elliptic curves, factoring and discrete logarithms, are <b>not believed to be NP-complete</b>. They sit inside NP,
+away from that ring, so they could have a shortcut of their own even if P ≠ NP.</li>
+<li>P ≠ NP is about the <i>worst</i> case. A lock has to be hard in the <i>typical</i> case, every single time someone generates a key.</li>
+</ol>
+<figure class="sq"><img src="../../images/pnp/twist.jpg" alt="The NP circle with an orange ring of NP-complete problems; RSA and curves sit inside, outside the ring" loading="lazy" width="720" height="693"><figcaption>RSA and curves sit inside NP but away from the hardest ring, so they could have their own shortcut.</figcaption></figure>
+
+<h2 id="and-one-shortcut-already-exists">And one shortcut already exists</h2>
+<p>For factoring and discrete logarithms, that shortcut already exists, just not for ordinary computers. It's <b>Shor's algorithm</b> (Peter Shor, 1994).
+On a big enough quantum computer, which nobody has built yet, it breaks both RSA and elliptic curves fast. That is the main reason the internet is
+switching to new post-quantum locks right now, P vs NP or not.</p>
+<figure class="sq"><img src="../../images/pnp/shor.jpg" alt="A quantum chip stamped not built yet, breaking the RSA and elliptic-curve locks; a new lattice lock below" loading="lazy" width="720" height="693"><figcaption>Shor's algorithm breaks RSA and elliptic curves, but only on a large quantum computer.</figcaption></figure>
+<p>So your lock could fail without anyone ever solving P vs NP. The full story, how RSA works, how Shor's shortcut breaks it, and the new lattice
+lock your browser probably already uses, is in the deep dive <a href="../is-encryption-broken/">Is encryption broken?</a> and its 11-minute video.</p>
+
+<h2 id="sources">Sources</h2><ul class="sources">
+<li>S. Cook, <i>The complexity of theorem-proving procedures</i> (STOC 1971), where the P vs NP question was posed</li>
+<li>Clay Mathematics Institute, <a href="https://www.claymath.org/millennium/p-vs-np/">P vs NP</a>, one of the Millennium Prize Problems ($1,000,000)</li>
+<li>W. Gasarch, <i>The Third P =? NP Poll</i> (SIGACT News, 2019): 88% of researchers polled believed P ≠ NP</li>
+<li>L. Fortnow, <i>The Golden Ticket: P, NP, and the Search for the Impossible</i> (Princeton University Press, 2013): what P = NP would mean</li>
+<li>P. Shor, <i>Algorithms for quantum computation: discrete logarithms and factoring</i> (1994)</li>
+<li>NIST, <a href="https://csrc.nist.gov/projects/post-quantum-cryptography">Post-quantum cryptography</a>: FIPS 203 (ML-KEM)</li>
+<li>Numbers computed: 300! ≈ 3.06 × 10<sup>614</sup>; 300!/(30!·10!<sup>30</sup>) ≈ 1.9 × 10<sup>385</sup>; 6! = 720; 61 × 53 = 3233; a 2048-bit RSA modulus has 617 decimal digits</li>
+</ul>
+<div class="endcard"><h3><span data-live="pnp-short" data-live-text="Prefer watching?">Short coming soon</span></h3><p><span data-live="pnp-short" data-live-text="The Short covers the same idea in under 3 minutes.">The Short is on the way. Subscribe to get it when it's out.</span></p>
+<div class="actions"><a class="btn ytbtn" data-watch="pnp-short" data-soon target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>Watch on YouTube</a>
+<a class="btn" data-channel target="_blank" rel="noopener">Subscribe</a>
+<a class="btn" href="https://www.linkedin.com/in/rohit-kumar-singh-621818a9/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.1 2.1 2.1 0 0 1 0 4.1zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>Follow on LinkedIn</a></div></div>
+<a class="next" href="../is-encryption-broken/"><span>Next explainer</span><b>Is encryption broken? →</b></a>
+</article>
+</div>
+
+<footer class="site"><div class="in"><span>© 2026 Rohit Kumar Singh</span>
+<span><a href="https://www.linkedin.com/in/rohit-kumar-singh-621818a9/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/gotherohit/AIML" target="_blank" rel="noopener">GitHub</a> · <a href="mailto:rohitkrsingh2000@gmail.com">Email</a></span>
+<p class="ai-note"><b>About AI assistance:</b> the articles and code on this site are developed with the help of AI tools. Explanations are refined through in-depth conversations with AI, and code is written with AI assistance. Experiments are run for real, results come from that code, and claims are checked against the cited sources.</p></div></footer>
+<script src="../../assets/site.js"></script>
+</body></html>

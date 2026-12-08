@@ -25,6 +25,7 @@ const VIDEOS = {
   "tfs-d11":   "https://youtu.be/25GaBn2QYW4",                                                                        // Deep dive D1.1: 3-D matrix multiplication (scheduled; switches on by itself)
   "tfs-d12":   "https://youtu.be/begq3gDODTw",                                                                                                 // Deep dive D1.2: padding vs packing (scheduled; switches on by itself)
   "pqc-long":  "https://youtu.be/ahgqNV0nKA4",                                                                         // Is encryption broken? (long video), scheduled
+  "pnp-short": "https://youtube.com/shorts/VpAvqE4t5iU",                                                          // P vs NP: the $1,000,000 question (Short), scheduled
   "tfs-d13":   "https://youtu.be/9Bh6u7zGAyw",                                                                                                 // Deep dive D1.3: TinyStories -> train.bin (scheduled; switches on by itself)
 };
 // ------------------------------------------------------------------------------------------
