@@ -137,7 +137,7 @@ if (toc) {
   const load = () => loading || (loading = fetch(root + "search.json").then((r) => r.json()).then((d) => (index = d)).catch(() => (index = [])));
   const norm = (s) => s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "");
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const KIND = { deep: "Deep dive", short: "Short read", series: "Series" };
+  const KIND = { deep: "Deep dive", short: "Short read", series: "Series", docs: "Docs" };
   function snippet(text, words) {
     const low = norm(text);
     let at = -1;

@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astra Documentation (v0.6.0) · Agentic Terminal Harness by MORE</title>
+<meta name="description" content="Complete technical documentation for Astra (@gotherohit/astra): installation, 9 LLM providers, custom models, tools, permissions, MCP connectors, SKILL.md skills, per-folder sessions, /compact, /undo, and headless mode.">
+<link rel="canonical" href="https://gotherohit.github.io/AIML/astra/">
+<meta property="og:type" content="article"><meta property="og:title" content="Astra Documentation (v0.6.0) · Agentic Terminal Harness by MORE">
+<meta property="og:description" content="Complete technical documentation for Astra (@gotherohit/astra): installation, 9 LLM providers, custom models, tools, permissions, MCP connectors, SKILL.md skills, per-folder sessions, /compact, /undo, and headless mode."><meta property="og:url" content="https://gotherohit.github.io/AIML/astra/">
+<meta property="og:image" content="https://gotherohit.github.io/AIML/images/covers/rope.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%2335d6c0'/%3E%3Cstop offset='1' stop-color='%23ff6a2b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css"><style>
+:root{--accent:#38bdf8;--accent2:#f26522}
+.astra-hero-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 8px}
+.astra-install{display:inline-flex;align-items:center;gap:10px;background:#101217;border:1px solid var(--line2);border-radius:10px;padding:9px 14px;font:500 14px var(--mono);color:#f8fafc}
+.astra-install .p{color:#f26522;user-select:none}
+.astra-split{height:3px;width:120px;border-radius:2px;background:linear-gradient(90deg,#f26522 0 50%,#38bdf8 50% 100%);margin:14px 0 18px}
+.prose .cmd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+@media (max-width:680px){.prose .cmd-grid{grid-template-columns:1fr}}
+.prose .cmd-card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.prose .cmd-card b{display:block;font-size:15px;margin-bottom:4px;color:var(--fg)}
+.prose .cmd-card p{margin:0;font-size:14.5px;color:var(--fg2);line-height:1.5}
+.prose .kbadge{display:inline-block;font:600 11.5px var(--mono);padding:2px 7px;border-radius:5px;border:1px solid var(--line2);background:#101217;color:var(--fg)}
+.prose .yes{color:#3fb37f;font-weight:600}
+.prose .no{color:var(--dim)}
+</style>
+</head><body>
+<header class="topbar"><div class="in">
+<a class="brand" href="../"><span class="mark">RK</span><span class="name">Rohit Kumar Singh</span></a>
+<div class="search" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.8 4.8-1.4 1.4-4.8-4.8A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg>
+<input id="q" type="search" placeholder="Search explainers" aria-label="Search the explainers" autocomplete="off" data-root="../"><kbd>/</kbd>
+<div class="results" id="qres" role="listbox" hidden></div></div>
+<nav><a class="txt" href="../#series">Series</a><a class="txt" href="../#explainers">Explainers</a><a class="txt" href="../#astra">Astra</a><a class="txt" href="../#projects">Projects</a><a class="txt" href="../#about">About</a>
+<a class="icon" data-channel target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+<a class="icon" href="https://www.linkedin.com/in/rohit-kumar-singh-621818a9/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.1 2.1 2.1 0 0 1 0 4.1zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a>
+<a class="icon" href="https://github.com/gotherohit/AIML" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a></nav>
+</div></header>
+<div class="article-head">
+<div class="crumbs"><a href="../#astra">Astra</a> / Documentation</div>
+<h1>Astra Documentation</h1>
+<p class="dek">Complete reference for installing, configuring, and extending <b>@gotherohit/astra</b> — an open-source, security-first terminal agent harness built by MORE.</p>
+<div class="astra-split"></div>
+<div class="tags" style="margin-bottom:16px"><span class="tag">v0.6.0</span><span class="tag">CLI Harness</span><span class="tag">MCP</span><span class="tag">Skills</span><span class="tag">Multi-Provider</span></div>
+<div class="astra-hero-bar">
+<span class="astra-install"><span class="p">$</span> npm install -g @gotherohit/astra</span>
+<a class="btn primary" href="https://github.com/gotherohit/astra" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub Repo</a>
+<a class="btn" href="https://www.npmjs.com/package/@gotherohit/astra" target="_blank" rel="noopener">npm Package</a>
+</div>
+<div class="byline"><span class="kind docs">Docs</span><span>Version <b>v0.6.0</b></span><span>Node.js 22+</span><span>11 min read</span></div>
+</div>
+<div class="layout">
+<details class="toc"><summary>Contents</summary><ol><li><a href="#installation-updating">Installation &amp; Updating</a></li><li><a href="#providers-models-custom-model-ids">Providers, Models &amp; Custom Model IDs</a></li><li><a href="#built-in-tools-file-mentions-safety-gate">Built-in Tools, @file Mentions &amp; Safety Gate</a></li><li><a href="#sessions-prompt-history-compaction">Sessions, Prompt History &amp; Compaction</a></li><li><a href="#mcp-servers-connectors-local-stdio-http-https">MCP Servers &amp; Connectors (Local stdio + HTTP/HTTPS)</a></li><li><a href="#agent-skills-skill-md">Agent Skills (SKILL.md)</a></li><li><a href="#headless-scripting-mode-astra-p">Headless &amp; Scripting Mode (astra -p)</a></li><li><a href="#local-files-commands-shortcuts-reference">Local Files, Commands &amp; Shortcuts Reference</a></li></ol></details>
+<article class="prose">
+<div class="box key"><b>At a glance</b>
+Astra (<code>@gotherohit/astra</code>) is an open-source, multi-provider agentic terminal harness built with TypeScript, React + Ink, and the Vercel AI SDK.
+It runs across <b>9 LLM providers</b> (including custom model IDs and local Ollama), ships <b>9 built-in tools</b> behind an explicit permission gate,
+connects to <b>local stdio and remote HTTP/HTTPS MCP servers</b>, loads standard <b><code>SKILL.md</code></b> skills, persists <b>per-folder sessions</b>,
+and supports both an interactive TUI and a pipeable <code>astra -p</code> headless mode.</div>
+
+<h2 id="installation-updating">Installation &amp; Updating</h2>
+<p>Astra requires <b>Node.js 22 or newer</b>. Configuration, credentials, skills, MCP definitions, and saved sessions all live under <code>~/.astra/</code>, so upgrading Astra never overwrites your setup.</p>
+
+<h3>Global install (recommended)</h3>
+<pre><code>npm install -g @gotherohit/astra
+astra</code></pre>
+
+<h3>Run once without installing</h3>
+<pre><code>npx @gotherohit/astra</code></pre>
+
+<h3>Install directly from GitHub</h3>
+<pre><code>npm install -g github:gotherohit/astra</code></pre>
+
+<h3>Self-update</h3>
+<p>Astra runs a non-blocking update check against npm once every 24 hours (cached in <code>~/.astra/update-check.json</code>). When a newer release is available, a banner appears above the status bar. Upgrade from your shell with:</p>
+<pre><code>astra update</code></pre>
+<p><code>astra update</code> detects whether you installed via <code>npm</code>, <code>pnpm</code>, or <code>bun</code> and pins the exact discovered release version (for example <code>@gotherohit/astra@0.6.0</code>) so stale <code>@latest</code> registry caches cannot silently re-install an older version. Inside an active session, you can also run <code>/update</code> to force a live check.</p>
+
+<h3>CLI flags</h3>
+<div class="tbl"><table>
+<thead><tr><th>Invocation</th><th>Behavior</th></tr></thead>
+<tbody>
+<tr><td><code>astra</code></td><td>Launch the interactive terminal harness in the current working directory.</td></tr>
+<tr><td><code>astra --resume</code> / <code>-r</code></td><td>Open directly into the saved-session picker for the current folder.</td></tr>
+<tr><td><code>astra -p "&lt;prompt&gt;"</code></td><td>Run a single non-interactive turn (supports piped stdin; read-only tools enabled, mutating tools fail closed).</td></tr>
+<tr><td><code>astra -p "&lt;prompt&gt;" --yes</code></td><td>One-shot mode with automatic approval for normal-risk tools (high-risk operations are still denied).</td></tr>
+<tr><td><code>astra update [--force]</code></td><td>Upgrade the global installation to the latest npm release.</td></tr>
+<tr><td><code>astra --version</code> / <code>-v</code></td><td>Print the installed package name and version.</td></tr>
+<tr><td><code>astra --help</code> / <code>-h</code></td><td>Print CLI usage summary.</td></tr>
+</tbody></table></div>
+
+<h2 id="providers-models-custom-model-ids">Providers, Models &amp; Custom Model IDs</h2>
+<p>Run <code>/config</code> inside Astra to open the unified configuration box. All settings—<b>Provider</b>, <b>Model</b>, <b>Custom Model ID</b>, and <b>API Key Mode</b>—are visible on a single screen so you can switch fields with <span class="kbadge">↑</span>/<span class="kbadge">↓</span> or <span class="kbadge">Tab</span> and cycle choices with <span class="kbadge">←</span>/<span class="kbadge">→</span> without stepping through a rigid wizard.</p>
+
+<h3>Supported providers</h3>
+<div class="tbl"><table>
+<thead><tr><th>Provider</th><th>SDK Adapter</th><th>Env Var</th><th>Curated Models</th></tr></thead>
+<tbody>
+<tr><td><b>OpenAI</b></td><td><code>openai</code></td><td><code>OPENAI_API_KEY</code></td><td><code>gpt-6.2-astra</code>, <code>gpt-6.2-sol</code>, <code>gpt-6.1-sol</code>, <code>gpt-6.1-terra</code>, <code>gpt-6-luna</code></td></tr>
+<tr><td><b>Anthropic</b></td><td><code>anthropic</code></td><td><code>ANTHROPIC_API_KEY</code></td><td><code>claude-fable-5-2</code>, <code>claude-mythos-5-2</code>, <code>claude-opus-5-5</code>, <code>claude-sonnet-5-5</code>, <code>claude-haiku-5-5</code></td></tr>
+<tr><td><b>Google Gemini</b></td><td><code>google</code></td><td><code>GEMINI_API_KEY</code></td><td><code>gemini-4-carbon</code>, <code>gemini-4-neon</code>, <code>gemini-4-hydrogen</code>, <code>gemini-4-argon</code>, <code>gemini-3.8-flash</code>, <code>gemini-3.5-flash-lite</code></td></tr>
+<tr><td><b>DeepSeek</b></td><td><code>openai-compatible</code></td><td><code>DEEPSEEK_API_KEY</code></td><td><code>deepseek-v4-pro</code>, <code>deepseek-flash</code>, <code>deepseek-chat</code>, <code>deepseek-reasoner</code></td></tr>
+<tr><td><b>xAI (Grok)</b></td><td><code>openai-compatible</code></td><td><code>XAI_API_KEY</code></td><td><code>grok-4.7</code>, <code>grok-4.6</code>, <code>grok-4.20-reasoning</code></td></tr>
+<tr><td><b>Mistral AI</b></td><td><code>openai-compatible</code></td><td><code>MISTRAL_API_KEY</code></td><td><code>mistral-large-latest</code>, <code>mistral-large-4</code>, <code>mistral-small-latest</code>, <code>codestral-latest</code></td></tr>
+<tr><td><b>Groq</b></td><td><code>openai-compatible</code></td><td><code>GROQ_API_KEY</code></td><td><code>meta-llama/llama-4-scout-17b-16e-instruct</code>, <code>qwen/qwen3.8-27b</code>, <code>llama-3.3-70b-versatile</code>, <code>llama-3.1-8b-instant</code></td></tr>
+<tr><td><b>OpenRouter</b></td><td><code>openai-compatible</code></td><td><code>OPENROUTER_API_KEY</code></td><td><code>anthropic/claude-sonnet-5-5</code>, <code>openai/gpt-6.2-sol</code>, <code>google/gemini-4-neon</code>, <code>deepseek/deepseek-v4-pro</code></td></tr>
+<tr><td><b>Ollama (local)</b></td><td><code>openai-compatible</code></td><td><em>none required</em></td><td>Auto-discovered from <code>http://127.0.0.1:11434/v1/models</code> + manual entry</td></tr>
+</tbody></table></div>
+
+<h3>API key resolution order</h3>
+<ol>
+<li><b>Environment variable first:</b> if the provider's environment variable (for example <code>ANTHROPIC_API_KEY</code> or <code>GEMINI_API_KEY</code>) is set in your shell, Astra detects it automatically and offers to use it directly without writing a key to disk.</li>
+<li><b>Local credential store fallback:</b> if you enter a key in <code>/config</code>, it is written to <code>~/.astra/astra-cred.json</code> with permissions restricted to the current user (<code>chmod 600</code> on POSIX, <code>icacls</code> user-only ACL on Windows).</li>
+</ol>
+
+<h3>Adding any new or custom model ID</h3>
+<p>The bundled/cached provider registry is only a set of curated defaults—it never locks you out of a newly released model. You can add any model ID accepted by your provider's API in three ways:</p>
+<ul>
+<li><b>Instant slash command:</b> run <code>/model &lt;exact-model-id&gt;</code> (for example <code>/model gemini-4-carbon</code> or <code>/model qwen2.5-coder:14b</code>). Astra switches immediately and appends the ID to <code>customModels</code> in <code>~/.astra/config.json</code>.</li>
+<li><b>Interactive model picker:</b> run <code>/model</code> with no arguments to choose from curated, auto-discovered, and saved custom models, or select <code>+ Add / enter custom model ID…</code>.</li>
+<li><b>Inside <code>/config</code>:</b> cycle the <b>Model</b> field to <code>+ Enter custom model ID…</code> and type the model string directly in the form.</li>
+</ul>
+
+<h3>Reasoning effort (<code>/effort</code>)</h3>
+<p>Frontier reasoning models can spend minutes thinking on simple prompts if left unbounded. Astra defaults to <code>medium</code> effort and persists your choice in <code>~/.astra/config.json</code>:</p>
+<pre><code>/effort low      # fast, minimal thinking tokens
+/effort medium   # balanced default
+/effort high     # deeper multi-step reasoning
+/effort auto     # delegate effort choice to the provider</code></pre>
+<div class="tbl"><table>
+<thead><tr><th>Adapter</th><th>Native Support</th><th>Wire Mapping</th></tr></thead>
+<tbody>
+<tr><td>Anthropic</td><td class="yes">Yes</td><td><code>effort</code> + <code>thinking: &#123; type: "adaptive", display: "summarized" &#125;</code></td></tr>
+<tr><td>OpenAI</td><td class="yes">Yes</td><td><code>reasoningEffort</code></td></tr>
+<tr><td>Google Gemini</td><td class="yes">Yes</td><td><code>thinkingConfig: &#123; thinkingLevel, includeThoughts: true &#125;</code></td></tr>
+<tr><td>OpenAI-compatible</td><td class="no">N/A</td><td>Omitted safely (never sends unsupported fields); hidden in status bar; <code>/effort</code> explicitly notes N/A.</td></tr>
+</tbody></table></div>
+<p>If you enter a legacy custom model on Anthropic, OpenAI, or Google that rejects reasoning/effort options with HTTP 400/422, Astra automatically strips <code>providerOptions</code> for the remainder of the run, shows an inline notice, and retries cleanly.</p>
+
+<h2 id="built-in-tools-file-mentions-safety-gate">Built-in Tools, <code>@file</code> Mentions &amp; Safety Gate</h2>
+<p>Astra runs a multi-step streaming agent loop (up to 50 steps per turn) over the Vercel AI SDK's <code>fullStream</code>. Consecutive read-only, parallel-safe tool calls run concurrently; mutating and permission-gated calls run sequentially in order. While running, a live activity line displays the active phase (<code>Contacting model</code>, <code>Reasoning</code> with live snippet, <code>Generating tool call</code> with streaming character count, <code>Running tool</code>, or <code>Streaming response</code>) alongside an elapsed timer. Press <span class="kbadge">Esc</span> at any time to cancel an in-flight turn.</p>
+
+<div class="tbl"><table>
+<thead><tr><th>Tool</th><th>Purpose</th><th>Parallel Safe</th><th>Requires Approval</th></tr></thead>
+<tbody>
+<tr><td><code>read</code></td><td>Line-numbered file reader with <code>offset</code> / <code>limit</code> paging (relative or absolute paths).</td><td class="yes">Yes</td><td>Inside workspace: No &middot; Outside: Yes</td></tr>
+<tr><td><code>glob</code></td><td>Recursive file search supporting <code>**</code>, <code>*</code>, <code>?</code>; skips <code>node_modules</code>, <code>.git</code>, <code>dist</code> by default.</td><td class="yes">Yes</td><td>Inside workspace: No &middot; Outside: Yes</td></tr>
+<tr><td><code>grep</code></td><td>Regex content search with optional file glob filter and case-insensitive flag; skips binary files.</td><td class="yes">Yes</td><td>Inside workspace: No &middot; Outside: Yes</td></tr>
+<tr><td><code>write</code></td><td>Create or overwrite a file (auto-creates missing parent directories; records pre-turn checkpoint).</td><td class="no">No</td><td class="yes">Yes</td></tr>
+<tr><td><code>edit</code></td><td>Surgical search-and-replace with uniqueness check, optional <code>replaceAll</code>, and CRLF preservation.</td><td class="no">No</td><td class="yes">Yes</td></tr>
+<tr><td><code>bash</code></td><td>Cross-platform shell execution with timeout (default 30s, max 120s), 64 KB capture cap, and process-tree kill on cancel.</td><td class="no">No</td><td class="yes">Yes</td></tr>
+<tr><td><code>web_fetch</code></td><td>Fetches public HTTP/HTTPS pages, strips scripts/HTML into readable text, blocks localhost/private IPs &amp; DNS rebinding.</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+<tr><td><code>load_skill</code></td><td>Loads full <code>SKILL.md</code> instructions for an installed skill on demand.</td><td class="yes">Yes</td><td>No</td></tr>
+<tr><td><code>delegate_research</code></td><td>Runs an isolated 10-step read-only subagent (<code>read</code>, <code>glob</code>, <code>grep</code>, <code>load_skill</code>) inside <code>cwd</code> so heavy exploration doesn't bloat the main context.</td><td class="yes">Yes</td><td>No</td></tr>
+</tbody></table></div>
+
+<h3>Permission policy &amp; high-risk guards</h3>
+<p>When a tool needs confirmation, Astra pauses execution and shows a bordered prompt with three choices: <b>Allow once</b>, <b>Allow for this session</b>, or <b>Deny</b>. Inspect or reset session-approved tools anytime with <code>/permissions</code> and <code>/permissions reset</code>.</p>
+<div class="box warn"><b>High-risk escalation</b>
+Destructive shell patterns (such as <code>rm -rf /</code>, <code>Remove-Item -Recurse -Force</code>, <code>git reset --hard</code>, <code>git push --force</code>, piped <code>curl | sh</code>) and writes targeting paths outside your current workspace are marked <b>high risk</b>. They always prompt for explicit one-time confirmation—even if you previously selected "Allow for this session"—and are always denied in headless <code>--yes</code> mode.</div>
+
+<h3>Attaching files with <code>@file</code> mentions</h3>
+<p>Type <code>@</code> anywhere inside your prompt (for example <code>Explain the retry logic in @src/agent/errors.ts</code>). A live fuzzy-filtered dropdown of workspace files opens automatically. Use <span class="kbadge">↑</span>/<span class="kbadge">↓</span> to highlight a file and <span class="kbadge">Tab</span> or <span class="kbadge">Enter</span> to insert it. On submit, Astra reads each referenced file (strictly restricted to files inside <code>cwd</code>, capped at 12,000 chars per file) and attaches it directly to the turn.</p>
+
+<h3>Automatic checkpoints, <code>/undo</code> &amp; <code>/diff</code></h3>
+<p>Before every <code>write</code> or <code>edit</code> modifies a file, Astra snapshots its pre-turn state (or records that the file did not previously exist). If an agent turn takes a wrong direction:</p>
+<ul>
+<li>Run <code>/undo</code> to restore every file edited in the last turn to its exact pre-turn contents and delete any new files created during that turn.</li>
+<li>Run <code>/diff</code> to inspect <code>git status --short</code> and staged/unstaged <code>git diff --stat</code> without leaving Astra.</li>
+</ul>
+
+<h2 id="sessions-prompt-history-compaction">Sessions, Prompt History &amp; Compaction</h2>
+
+<h3>Per-folder session persistence &amp; resume</h3>
+<p>Every completed conversation is saved atomically under <code>~/.astra/sessions/&lt;folder-slug-hash&gt;/&lt;session-id&gt;.json</code>, including all turns, tool-call logs, token counts, and any compacted working memory. Sessions are strictly scoped to the workspace directory—projects never bleed into one another, and opening Astra without sending a prompt never creates empty ghost files.</p>
+<ul>
+<li><b>Resume from your shell:</b> run <code>astra --resume</code> (or <code>astra -r</code>) inside any project folder to open the interactive session picker immediately.</li>
+<li><b>Resume inside Astra:</b> run <code>/resume</code> (aliases: <code>/sessions</code>, <code>/history</code>) to switch between any saved sessions in the current folder.</li>
+<li><b>Start a fresh session:</b> run <code>/new</code> or <code>/clear</code>. This wipes the terminal screen, generates a new session ID, and leaves your previous session safely saved on disk so you can jump back to it later via <code>/resume</code>.</li>
+</ul>
+
+<h3>Persistent prompt history</h3>
+<p>Your last 200 submitted prompts are saved in <code>~/.astra/history.json</code> across restarts (consecutively deduplicated). Whenever the <code>/</code> or <code>@</code> popup is not open, press <span class="kbadge">↑</span>/<span class="kbadge">↓</span> to recall previous prompts—the cursor snaps cleanly to the end of the recalled line, and pressing <span class="kbadge">↓</span> past the latest entry restores your in-progress draft.</p>
+
+<h3>Context budgeting &amp; <code>/compact</code></h3>
+<p>Large tool outputs are head+tail truncated (16,000 chars max) before returning to the model so trailing stack traces and test failures stay intact without blowing up token spend. For long sessions, run:</p>
+<pre><code>/compact
+/compact focus on the MCP transport refactor and failing tests</code></pre>
+<p>Astra's compaction engine:</p>
+<ol>
+<li><b>Preserves tool traces:</b> serializes every <code>read</code>, <code>edit</code>, <code>write</code>, and <code>bash</code> call and outcome from older turns so modified paths and verified test results survive compaction.</li>
+<li><b>Uses a structured 6-section memory schema:</b> Goal &amp; Constraints, Key Decisions, Files Read / Modified, Verified State, Open Issues / Blockers, and Next Steps.</li>
+<li><b>Keeps recent turns verbatim:</b> when a session has more than 2 turns, older turns are compacted into working memory while the last 2 turns stay verbatim for exact code continuity.</li>
+<li><b>Runs fast and reports savings:</b> executes summarization at <code>low</code> effort (with automatic fallback for legacy models) and prints estimated before/after token savings.</li>
+<li><b>Auto-compacts before overflow:</b> when active history approaches the context budget (45,000+ chars), Astra automatically compacts older turns instead of silently dropping context.</li>
+</ol>
+
+<h2 id="mcp-servers-connectors-local-stdio-http-https">MCP Servers &amp; Connectors (Local stdio + HTTP/HTTPS)</h2>
+<p>Astra is a native Model Context Protocol (MCP) client supporting both <b>local stdio processes</b> and <b>local or remote HTTP/HTTPS connectors</b> (modern Streamable HTTP with automatic fallback to SSE for legacy servers). Connected MCP tools are exposed to every LLM provider as <code>mcp__&lt;server&gt;__&lt;tool&gt;</code>, never shadow built-in tools, and always pass through Astra's permission prompt.</p>
+
+<h3>Interactive setup (<code>/mcp</code>)</h3>
+<p>Run <code>/mcp</code> (or <code>/connectors</code>) to open the MCP manager. Choose <code>+ Add MCP server / HTTP connector…</code> to fill out the single-screen form box: toggle <b>Transport</b> between <code>HTTP / HTTPS</code> and <code>Local stdio</code> with <span class="kbadge">←</span>/<span class="kbadge">→</span>, enter the name and endpoint or command, and select <b>Save &amp; Connect</b>. From the same panel you can toggle servers on/off, remove global servers, or reload connections. Quick commands:</p>
+<pre><code>/mcp          # open interactive MCP &amp; Connectors manager
+/mcp list     # print all servers, states, and discovered tool names
+/mcp reload   # reconnect all enabled servers and refresh tool definitions</code></pre>
+
+<h3>Config files &amp; precedence</h3>
+<p>Astra reads standard <code>mcpServers</code> JSON files from two scopes and merges them (project overrides global for matching server names):</p>
+<ul>
+<li><b>Global:</b> <code>~/.astra/mcp.json</code></li>
+<li><b>Workspace-local:</b> <code>&lt;project-root&gt;/.astra/mcp.json</code></li>
+</ul>
+<p>Use <code>${ENV_VAR}</code> syntax in <code>headers</code> or <code>env</code> so secrets are resolved from your environment at connect time and never committed to git:</p>
+<pre><code>{
+  "mcpServers": {
+    "local-https-api": {
+      "type": "http",
+      "url": "https://127.0.0.1:8443/mcp",
+      "headers": {
+        "Authorization": "Bearer ${LOCAL_MCP_TOKEN}"
+      },
+      "enabled": true
+    },
+    "remote-sse-server": {
+      "type": "sse",
+      "url": "https://mcp.example.com/sse",
+      "headers": {
+        "Authorization": "Bearer ${REMOTE_MCP_KEY}"
+      }
+    },
+    "filesystem": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "."],
+      "env": {
+        "NODE_ENV": "production"
+      }
+    }
+  }
+}</code></pre>
+<p>Stdio server <code>stderr</code> is piped rather than inherited so noisy startup logs never corrupt the TUI, and all active stdio child processes are shut down cleanly when you run <code>/exit</code>.</p>
+
+<h2 id="agent-skills-skill-md">Agent Skills (<code>SKILL.md</code>)</h2>
+<p>Skills package reusable workflows, review checklists, or domain instructions as standard <code>SKILL.md</code> files (compatible with Claude Code and the Agent Skills convention).</p>
+
+<h3>Discovery locations &amp; override order</h3>
+<p>Astra scans four roots in ascending priority (workspace skills override global skills of the same name):</p>
+<ol>
+<li><code>~/.agents/skills/&lt;skill-name&gt;/SKILL.md</code> <small>(shared across agent tools)</small></li>
+<li><code>~/.astra/skills/&lt;skill-name&gt;/SKILL.md</code> <small>(user global)</small></li>
+<li><code>&lt;workspace&gt;/.agents/skills/&lt;skill-name&gt;/SKILL.md</code> <small>(workspace shared)</small></li>
+<li><code>&lt;workspace&gt;/.astra/skills/&lt;skill-name&gt;/SKILL.md</code> <small>(workspace Astra-specific)</small></li>
+</ol>
+
+<h3>Creating and using a skill</h3>
+<p>Scaffold a ready-to-edit skill template right inside Astra:</p>
+<pre><code>/skills create code-review</code></pre>
+<p>This creates <code>~/.astra/skills/code-review/SKILL.md</code> with YAML frontmatter:</p>
+<pre><code>---
+name: code-review
+description: Review staged git changes for bugs, security risks, and missing tests.
+---
+
+# Code Review
+
+1. Run `git diff --staged` via `bash`.
+2. Inspect modified files with `read` for surrounding context.
+3. Report concrete bugs, edge cases, and security issues with file paths and line numbers.</code></pre>
+<p>Once installed, skills work in two ways:</p>
+<ul>
+<li><b>Direct slash invocation:</b> type <code>/</code> to browse all commands and installed skills (tagged <code>[skill]</code>) in the live dropdown, or run <code>/code-review focus on auth.ts</code> directly.</li>
+<li><b>Automatic progressive loading:</b> to stay token-efficient, only skill names and 1-line descriptions are placed in the system prompt. When your prompt matches a skill, Astra calls the built-in <code>load_skill</code> tool to pull the full body on demand.</li>
+</ul>
+<p>Use <code>/skills</code> to list all discovered skills and <code>/skills reload</code> after adding or editing <code>SKILL.md</code> files on disk.</p>
+
+<h2 id="headless-scripting-mode-astra-p">Headless &amp; Scripting Mode (<code>astra -p</code>)</h2>
+<p>For shell pipelines, quick one-liners, or CI scripts, invoke Astra with <code>-p</code> (aliases: <code>--print</code>, <code>--prompt</code>). Model output streams to <code>stdout</code> while concise tool notices stream to <code>stderr</code>, keeping <code>stdout</code> cleanly redirectable or pipeable.</p>
+<pre><code># One-shot codebase question with @file mention
+astra -p "Summarize the architecture of @src/App.tsx"
+
+# Pipe git diff into Astra for review
+git diff | astra -p "Review this diff for regressions and security issues"
+
+# Allow non-destructive file edits / test commands in one-shot mode
+astra -p "Add unit tests for src/agent/gitDiff.ts and run npm test" --yes</code></pre>
+<p>Without <code>--yes</code>, only read-only workspace tools execute automatically; any tool requiring permission fails closed. Even with <code>--yes</code>, high-risk commands and out-of-workspace writes are denied.</p>
+
+<h2 id="local-files-commands-shortcuts-reference">Local Files, Commands &amp; Shortcuts Reference</h2>
+
+<h3>Workspace &amp; home directory layout</h3>
+<div class="tbl"><table>
+<thead><tr><th>Path</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td><code>~/.astra/config.json</code></td><td>Active provider, selected models, user-added <code>customModels</code>, and <code>reasoningEffort</code>.</td></tr>
+<tr><td><code>~/.astra/astra-cred.json</code></td><td>Optional saved API keys (user-only file permissions).</td></tr>
+<tr><td><code>~/.astra/registry-cache.json</code></td><td>24-hour cached provider registry (auto-superseded when a newer Astra version ships).</td></tr>
+<tr><td><code>~/.astra/mcp.json</code></td><td>Global MCP servers and HTTP/HTTPS connectors.</td></tr>
+<tr><td><code>~/.astra/skills/&lt;name&gt;/SKILL.md</code></td><td>Global user skills.</td></tr>
+<tr><td><code>~/.astra/sessions/&lt;folder&gt;/&lt;id&gt;.json</code></td><td>Per-folder saved sessions (turns, tool segments, compacted summary, token usage).</td></tr>
+<tr><td><code>~/.astra/history.json</code></td><td>Persistent prompt history (last 200 prompts for <span class="kbadge">↑</span>/<span class="kbadge">↓</span> recall).</td></tr>
+<tr><td><code>~/.astra/update-check.json</code></td><td>24-hour cached npm version check.</td></tr>
+<tr><td><code>&lt;cwd&gt;/.astra/mcp.json</code></td><td>Project-scoped MCP connector overrides.</td></tr>
+<tr><td><code>&lt;cwd&gt;/.astra/skills/&lt;name&gt;/SKILL.md</code></td><td>Project-scoped skills.</td></tr>
+<tr><td><code>&lt;cwd&gt;/ASTRA.md</code> (or <code>CLAUDE.md</code> / <code>GEMINI.md</code>)</td><td>Workspace instructions automatically injected into the system prompt (capped at 4,000 chars).</td></tr>
+</tbody></table></div>
+
+<h3>Slash commands</h3>
+<div class="tbl"><table>
+<thead><tr><th>Command</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>/config</code></td><td>Open the unified Provider, Model, Custom Model, and API Key form box.</td></tr>
+<tr><td><code>/model [model-id]</code></td><td>Switch models interactively or add/activate any custom model ID immediately.</td></tr>
+<tr><td><code>/effort [auto|low|medium|high]</code></td><td>View or set reasoning effort on supported providers (Anthropic, OpenAI, Google).</td></tr>
+<tr><td><code>/mcp [list|reload]</code></td><td>Open the interactive MCP &amp; Connectors manager, print status, or reconnect all servers.</td></tr>
+<tr><td><code>/skills [create &lt;name&gt;|reload]</code></td><td>List installed skills, scaffold a new <code>SKILL.md</code>, or reload from disk.</td></tr>
+<tr><td><code>/&lt;skill-name&gt; [instructions]</code></td><td>Activate and run any installed skill directly.</td></tr>
+<tr><td><code>/resume</code> (<code>/sessions</code>)</td><td>Pick and resume any saved session in the current folder.</td></tr>
+<tr><td><code>/new</code> / <code>/clear</code></td><td>Clear the terminal and start a fresh session (keeps prior sessions saved).</td></tr>
+<tr><td><code>/compact [focus]</code></td><td>Compact older turns into structured 6-section working memory (keeps last 2 turns verbatim).</td></tr>
+<tr><td><code>/undo</code></td><td>Revert file edits and remove newly created files from the last agent turn.</td></tr>
+<tr><td><code>/diff</code></td><td>Show <code>git status</code> and uncommitted <code>git diff --stat</code>.</td></tr>
+<tr><td><code>/status</code></td><td>Show a full workspace dashboard (model, effort, MCP, skills, checkpoints, tokens).</td></tr>
+<tr><td><code>/usage</code> (<code>/cost</code>)</td><td>Show session ID, turn count, and input/output/total token usage.</td></tr>
+<tr><td><code>/permissions [reset]</code></td><td>Inspect or clear session-approved tools.</td></tr>
+<tr><td><code>/update</code></td><td>Check npm live for a newer release.</td></tr>
+<tr><td><code>/help</code></td><td>Print commands and shortcuts.</td></tr>
+<tr><td><code>/exit</code> (<code>/quit</code>)</td><td>Shut down MCP servers cleanly and exit Astra.</td></tr>
+</tbody></table></div>
+
+<h3>Keyboard shortcuts</h3>
+<div class="cmd-grid">
+<div class="cmd-card"><b><span class="kbadge">/</span> &nbsp;Command &amp; Skill Palette</b><p>Type <code>/</code> to open the live filterable menu of all commands and installed skills. Navigate with <span class="kbadge">↑</span>/<span class="kbadge">↓</span>, autocomplete with <span class="kbadge">Tab</span>, run with <span class="kbadge">Enter</span>.</p></div>
+<div class="cmd-card"><b><span class="kbadge">@</span> &nbsp;Workspace File Picker</b><p>Type <code>@</code> anywhere in a prompt to search workspace files. Select with <span class="kbadge">Tab</span> or <span class="kbadge">Enter</span> to attach file contents on submit.</p></div>
+<div class="cmd-card"><b><span class="kbadge">↑</span> / <span class="kbadge">↓</span> &nbsp;Prompt History &amp; Forms</b><p>Cycles persistent prompt history when idle; moves between fields inside <code>/config</code> and <code>/mcp</code> form boxes.</p></div>
+<div class="cmd-card"><b><span class="kbadge">Esc</span> &amp; <span class="kbadge">Ctrl+C</span></b><p><span class="kbadge">Esc</span> cancels an active generation/tool call, denies a permission prompt, or closes any menu/dialog. <span class="kbadge">Ctrl+C</span> exits Astra.</p></div>
+</div>
+
+<div class="endcard"><h3>Start using Astra</h3><p>Install globally via npm, run <code>/config</code> to connect any of 9 LLM providers, and press <code>/</code> to explore commands and skills.</p>
+<div class="actions"><a class="btn primary" href="https://github.com/gotherohit/astra" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>View Source on GitHub</a>
+<a class="btn" href="https://www.npmjs.com/package/@gotherohit/astra" target="_blank" rel="noopener">View on npm</a>
+<a class="btn" href="../">← Back to home</a></div></div>
+</article>
+</div>
+<footer class="site"><div class="in"><span>© 2026 Rohit Kumar Singh</span>
+<span><a href="https://www.linkedin.com/in/rohit-kumar-singh-621818a9/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/gotherohit/AIML" target="_blank" rel="noopener">GitHub</a> · <a href="mailto:rohitkrsingh2000@gmail.com">Email</a></span>
+<p class="ai-note"><b>About AI assistance:</b> the articles and code on this site are developed with the help of AI tools. Explanations are refined through in-depth conversations with AI, and code is written with AI assistance. Experiments are run for real, results come from that code, and claims are checked against the cited sources.</p></div></footer>
+<script src="../assets/site.js"></script>
+</body></html>

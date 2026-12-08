@@ -200,6 +200,21 @@ footer.site .ai-note{flex-basis:100%;margin:4px 0 0;font-size:13px;line-height:1
 .kind.short{background:color-mix(in srgb,#ffb454 16%,transparent);color:#ffc777;border:1px solid color-mix(in srgb,#ffb454 45%,transparent)}
 .byline .kind{margin-right:2px}
 .kind.series{background:color-mix(in srgb,#fbbf24 16%,transparent);color:#fcd34d;border:1px solid color-mix(in srgb,#fbbf24 45%,transparent)}
+.kind.docs{background:color-mix(in srgb,#38bdf8 16%,transparent);color:#7dd3fc;border:1px solid color-mix(in srgb,#38bdf8 45%,transparent)}
+.astra-home{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;background:linear-gradient(135deg,color-mix(in srgb,#f26522 9%,var(--bg2)),color-mix(in srgb,#1e88e5 10%,var(--bg2)));border:1px solid var(--line2);border-radius:16px;padding:26px}
+@media (max-width:860px){.astra-home{grid-template-columns:1fr}}
+.astra-home-main h3{font-size:23px;line-height:1.25;letter-spacing:-.02em;margin:12px 0 10px}
+.astra-home-main p{margin:0 0 16px;color:var(--fg2);font-size:15.5px}
+.astra-home-main code{font:13.5px var(--mono);background:#1b1d24;border:1px solid var(--line);padding:1px 6px;border-radius:6px;color:#ece6d8}
+.astra-home-cmd{font:500 14px var(--mono);background:#0c0d10;border:1px solid var(--line2);border-radius:10px;padding:10px 14px;color:#f8fafc;margin:0 0 18px;overflow-x:auto}
+.astra-home-cmd span{color:#f26522;margin-right:6px;user-select:none}
+.astra-home-main .actions{display:flex;flex-wrap:wrap;gap:10px}
+.astra-home-links{display:flex;flex-direction:column;gap:8px;justify-content:center}
+.astra-home-links a{display:block;padding:11px 14px;border-radius:10px;background:rgba(12,13,16,.55);border:1px solid var(--line);color:var(--fg);transition:border-color .15s,background .15s}
+.astra-home-links a:hover{border-color:#38bdf8;background:var(--panel);text-decoration:none}
+.astra-home-links b{display:block;font-size:14.5px;color:var(--fg);margin-bottom:2px}
+.astra-home-links span{display:block;font-size:13.5px;color:var(--dim)}
+.astra-home-links code{font:12.5px var(--mono);color:var(--fg2)}
 .subhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin:34px 0 18px;padding-top:6px}
 .subhead:first-of-type{margin-top:8px}
 .subhead h3{margin:0;font-size:22px;letter-spacing:-.02em}
